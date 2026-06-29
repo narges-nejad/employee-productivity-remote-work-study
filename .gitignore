@@ -35,6 +35,7 @@ data/raw/*.csv
 # Paper manuscripts (local only; not in public repo)
 paper_A_level/
 paper_C_level/
+docs/
 
 # Legacy local dataset folder (optional; omit from anonymized repo)
 # Dataset - Ruth Menjivar/
