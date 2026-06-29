@@ -127,16 +127,3 @@ For interpretation guardrails and supported claims, see [`results/final_empirica
 
 This project is released under the [MIT License](LICENSE).
 
-# 9. Citation
-
-If you use this code or benchmark framework, please cite the associated manuscript (Management Decision submission). Citation details will be updated upon publication.
-
-# 10. Related Documentation
-
-| Document | Purpose |
-|---|---|
-| [`code/README.md`](code/README.md) | Analysis code overview |
-| [`code/paper_C/README.md`](code/paper_C/README.md) | C-level pipeline details |
-| [`code/paper_C/revision/README.md`](code/paper_C/revision/README.md) | Revision script index (01–10) |
-| [`results/README.md`](results/README.md) | Results file index |
-| [`crosswalks/README.md`](crosswalks/README.md) | O*NET crosswalk notes |
