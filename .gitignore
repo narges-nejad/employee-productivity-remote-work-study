@@ -29,13 +29,19 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Local data copies (reviewers download from Data.NSW)
-data/raw/*.csv
+# Local-only folders (kept on disk, not in git repo)
+data/
+data_processed/
+data_raw/
+Dataset - Ruth Menjivar/
+appendices/
+catboost_info/
+figures/
+latex/
+overleaf/
+references/
 
 # Paper manuscripts (local only; not in public repo)
 paper_A_level/
 paper_C_level/
 docs/
-
-# Legacy local dataset folder (optional; omit from anonymized repo)
-# Dataset - Ruth Menjivar/
