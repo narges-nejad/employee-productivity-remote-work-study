@@ -1,0 +1,4 @@
+model,mean_macro_f1,status
+TabNet,,skipped: No module named 'pytorch_tabnet'
+TabTransformer,,skipped: optional dependency not installed in revision pipeline
+TabPFN,,skipped: license and dependency review required

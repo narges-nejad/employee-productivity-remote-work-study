@@ -1,0 +1,11 @@
+feature_set,model,accuracy,balanced_accuracy,macro_f1,recall_same,recall_less,recall_more
+full_16_features,SVM (RBF),0.5529,0.494,0.4773,0.4646,0.4,0.6172
+full_16_features,Random Forest,0.63,0.52,0.5225,0.3636,0.4308,0.7655
+full_16_features,Gradient Boosting,0.5749,0.5015,0.4864,0.4646,0.3846,0.6552
+full_16_features,KNN,0.6432,0.3954,0.3889,0.0909,0.1538,0.9414
+full_16_features,MLP,0.5815,0.4447,0.4489,0.2626,0.3231,0.7483
+no_wellbeing_13_features,SVM (RBF),0.4868,0.4364,0.4146,0.3232,0.4308,0.5552
+no_wellbeing_13_features,Random Forest,0.5859,0.4452,0.4439,0.2727,0.3077,0.7552
+no_wellbeing_13_features,Gradient Boosting,0.4802,0.448,0.4179,0.3737,0.4462,0.5241
+no_wellbeing_13_features,KNN,0.6278,0.3479,0.3042,0.0202,0.0615,0.9621
+no_wellbeing_13_features,MLP,0.5441,0.3879,0.3887,0.202,0.2308,0.731

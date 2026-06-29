@@ -1,0 +1,27 @@
+contrast,predictor,coef,std_err,p_value
+0,const,1.5725,0.3545,0.0
+1,const,0.2492,0.2738,0.3628
+0,remote_pct_recent,-0.0041,0.0023,0.0717
+1,remote_pct_recent,0.0008,0.0016,0.6258
+0,preference_fit,0.0078,0.0027,0.0036
+1,preference_fit,-0.0019,0.0019,0.3173
+0,collaboration_remote,-0.3542,0.07,0.0
+1,collaboration_remote,0.2567,0.0551,0.0
+0,org_preparedness,-0.2384,0.0697,0.0006
+1,org_preparedness,-0.1808,0.0537,0.0008
+0,survey_wave_2021,0.0805,0.1428,0.5731
+1,survey_wave_2021,0.5116,0.0995,0.0
+0,occ_Community and personal service,-0.7216,0.5471,0.1872
+1,occ_Community and personal service,0.1027,0.3139,0.7435
+0,occ_Labourers,-1.6734,1.0908,0.125
+1,occ_Labourers,-0.2327,0.4565,0.6102
+0,occ_Machinery operators and drivers,0.2132,0.7493,0.776
+1,occ_Machinery operators and drivers,0.3179,0.5957,0.5936
+0,occ_Managers,0.3674,0.2122,0.0833
+1,occ_Managers,0.3357,0.1473,0.0227
+0,occ_Professionals,0.0056,0.2089,0.9788
+1,occ_Professionals,0.0229,0.1412,0.8714
+0,occ_Sales,-0.2285,0.3299,0.4885
+1,occ_Sales,-0.4093,0.2285,0.0733
+0,occ_Technicians and trades,-0.4647,0.4255,0.2748
+1,occ_Technicians and trades,0.4396,0.2658,0.0982

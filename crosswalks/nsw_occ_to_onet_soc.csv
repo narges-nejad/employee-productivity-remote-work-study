@@ -1,0 +1,25 @@
+nsw_occ_label,survey_wave,occ_major_8,onet_soc_code,mapping_level,confidence,notes
+Managers,2020,Managers,11-0000,broad,high,NSW major group to O*NET Management Occupations
+Professionals,2020,Professionals,15-0000,broad,medium,Aggregate professionals; narrow mapping uses detail prefix
+Technicians and trades,2020,Technicians and trades,49-0000,broad,medium,Maintenance and repair / construction trades proxy
+Community and personal service,2020,Community and personal service,31-0000,broad,medium,Healthcare support and personal care proxy
+Clerical and administrative,2020,Clerical and administrative,43-0000,broad,high,Office and Administrative Support
+Sales,2020,Sales,41-0000,broad,high,Sales and Related Occupations
+Machinery operators and drivers,2020,Machinery operators and drivers,53-0000,broad,high,Transportation and Material Moving
+Labourers,2020,Labourers,45-0000,broad,medium,Construction and Extraction / labour proxy
+Professionals - ICT Professionals,2021,Professionals,15-1200,narrow,high,Computer Occupations
+Professionals - Health Professionals,2021,Professionals,29-0000,narrow,high,Healthcare Practitioners
+Professionals - Education Professionals,2021,Professionals,25-0000,narrow,high,Educational Instruction and Library
+Professionals - Business Human Resource and Marketing Professionals,2021,Professionals,13-0000,narrow,medium,Business and Financial Operations
+Professionals - Design Engineering Science and Transport Professionals,2021,Professionals,17-0000,narrow,medium,Architecture and Engineering
+Professionals - Legal Social and Welfare Professionals,2021,Professionals,21-0000,narrow,medium,Community and Social Service
+Professionals - Arts and Media Professionals,2021,Professionals,27-0000,narrow,medium,Arts Design Entertainment Sports Media
+Managers - Chief Executives General Managers and Legislators,2021,Managers,11-1000,narrow,high,Top Executives
+Managers - Specialist Managers,2021,Managers,11-3000,narrow,medium,Operations specialties managers
+Managers - Hospitality Retail and Service Managers,2021,Managers,11-9000,narrow,medium,Other management occupations
+Managers - Farmers and Farm Managers,2021,Managers,11-9013,narrow,medium,Agricultural managers
+Clerical and administrative workers - General Clerical Workers,2021,Clerical and administrative,43-0000,narrow,high,General office clerks group
+Technicians and trades workers - Engineering ICT and Science Technicians,2021,Technicians and trades,17-3000,narrow,high,Engineering technicians
+Technicians and trades workers - Construction Trades Workers,2021,Technicians and trades,47-0000,narrow,high,Construction trades
+Sales workers - Sales Assistants and Salespersons,2021,Sales,41-0000,narrow,high,Retail sales
+Labourers - Construction and Mining Labourers,2021,Labourers,47-2000,narrow,high,Construction labourers

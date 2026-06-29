@@ -1,0 +1,26 @@
+[Date]
+
+Editor-in-Chief
+[Journal Name]
+
+Dear Editor,
+
+Please consider our manuscript entitled **"Affect, Not Workplace Structure: A Class-Balanced Machine-Learning Benchmark for Self-Reported Productivity in Remote and Hybrid Work"** for publication in *[Journal Name]*.
+
+Return-to-office and hybrid-work policies are often shaped under incomplete employee-level evidence. Using the public **NSW Remote Working Survey (2021 wave; N = 1,512)**, this study benchmarks five supervised classifiers (SVM, Random Forest, Gradient Boosting, KNN, MLP) on a three-class **self-reported productivity** outcome under substantial class imbalance. Predictive separability was limited: hold-out accuracy reached 64.3% (KNN), only 0.4 percentage points above the majority-class baseline (63.9%), while Random Forest, Gradient Boosting, and SVM formed a top-performing cluster on imbalance-aware metrics that was statistically indistinguishable on the hold-out set. The paper documents why headline accuracy can mislead under imbalance, why class-balanced evaluation is necessary before interpreting HR survey classifiers, and why a single affective well-being item carries most of the apparent predictive signal on this same-instrument survey.
+
+The contribution is **evaluative and methodological rather than algorithmic**: a reproducible open-data benchmark, a class-balanced reporting standard for imbalanced HR survey classification, uncertainty-aware model comparison, and robustness evidence consistent with common-method variance and construct overlap between affective survey items and perceived productivity. We explicitly avoid causal claims and state that the findings are not suitable for individual employee evaluation, automated classification, return-to-office enforcement, or punitive HR monitoring or personnel decision-making. Replication materials are available in an anonymized repository for peer review: [PASTE URL FROM paper_C_level/replication/ANONYMIZED_REPO_URL.txt].
+
+This manuscript is original, not under review elsewhere, and all authors approve this submission. We have no conflicts of interest to disclose.
+
+Suggested reviewers (optional): scholars in HR analytics, remote work, and applied machine learning using survey data.
+
+Thank you for your consideration.
+
+Sincerely,
+
+Ruth Menjivar (corresponding author on behalf of all authors)
+School of Cyber and Decision Sciences, CSUSB
+[email]
+
+Co-authors: Nima Molavi (CSUSB); Narges Nejad (Angelo State University)

@@ -1,0 +1,27 @@
+% Auto-generated main CV comparison
+% CV protocol: 5x5 repeated stratified CV
+% Table notes:
+% - Main evidence uses 5x5 repeated stratified CV with fixed hyperparameters.
+% - Primary ranking metrics: macro F1 and balanced accuracy (not accuracy).
+% - Class-weighting applies only to models that support it (see balancing_audit.csv).
+% - KNN and MLP are not class-weighted under the default/class_weighted sklearn protocol.
+% - Nested CV / hyperparameter tuning was NOT performed.
+% - RF, CatBoost, and LightGBM form a leading cluster; CIs overlap; rankings not decisive.
+% - Resampling (ROS/RUS/SMOTE/SMOTENC) results are in resampling_comparison_summary.csv.
+% - Alternative outcomes and CMV diagnostics are robustness/exploratory checks only.
+\begin{tabular}{lrrrr}
+\toprule
+Model & Mean macro F1 & SD & 95\% CI low & 95\% CI high \\
+\midrule
+Random Forest & 0.522 & 0.030 & 0.510 & 0.533 \\
+CatBoost & 0.517 & 0.033 & 0.505 & 0.530 \\
+LightGBM & 0.511 & 0.032 & 0.498 & 0.522 \\
+Gradient Boosting & 0.507 & 0.026 & 0.496 & 0.517 \\
+Balanced Random Forest & 0.506 & 0.027 & 0.496 & 0.517 \\
+XGBoost & 0.506 & 0.025 & 0.497 & 0.515 \\
+SVM (RBF) & 0.479 & 0.027 & 0.469 & 0.489 \\
+Multinomial Logit & 0.476 & 0.034 & 0.464 & 0.489 \\
+Elastic Net Logit & 0.476 & 0.034 & 0.464 & 0.488 \\
+MLP & 0.453 & 0.033 & 0.441 & 0.466 \\
+\bottomrule
+\end{tabular}

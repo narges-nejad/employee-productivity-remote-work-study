@@ -1,0 +1,4 @@
+model,balancing,cv_protocol,brier_score_mean,brier_score_std,ece_mean,ece_std,n_folds
+Random Forest,class_weighted,5x5 repeated stratified CV,0.505,0.0126,0.0933,0.0228,25
+Multinomial Logit,class_weighted,5x5 repeated stratified CV,0.5711,0.0155,0.0582,0.0223,25
+KNN,default,5x5 repeated stratified CV,0.4895,0.0097,0.0566,0.0138,25

@@ -1,0 +1,6 @@
+model,full_accuracy,no_wellbeing_accuracy,delta_accuracy,full_balanced_accuracy,no_wellbeing_balanced_accuracy,delta_balanced_accuracy,full_macro_f1,no_wellbeing_macro_f1,delta_macro_f1,full_recall_same,no_wellbeing_recall_same,full_recall_less,no_wellbeing_recall_less,full_recall_more,no_wellbeing_recall_more
+SVM (RBF),0.5529,0.4868,-0.0661,0.494,0.4364,-0.0576,0.4773,0.4146,-0.0627,0.4646,0.3232,0.4,0.4308,0.6172,0.5552
+Random Forest,0.63,0.5859,-0.0441,0.52,0.4452,-0.0748,0.5225,0.4439,-0.0786,0.3636,0.2727,0.4308,0.3077,0.7655,0.7552
+Gradient Boosting,0.5749,0.4802,-0.0947,0.5015,0.448,-0.0535,0.4864,0.4179,-0.0685,0.4646,0.3737,0.3846,0.4462,0.6552,0.5241
+KNN,0.6432,0.6278,-0.0154,0.3954,0.3479,-0.0475,0.3889,0.3042,-0.0847,0.0909,0.0202,0.1538,0.0615,0.9414,0.9621
+MLP,0.5815,0.5441,-0.0374,0.4447,0.3879,-0.0568,0.4489,0.3887,-0.0602,0.2626,0.202,0.3231,0.2308,0.7483,0.731

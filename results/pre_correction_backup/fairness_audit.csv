@@ -1,0 +1,11 @@
+subgroup_var,subgroup_level,n,macro_f1,balanced_accuracy,recall_same,recall_less,recall_more
+gender,Female,237,0.5199,0.5073,0.3214,0.3871,0.8133
+gender,Male,217,0.5246,0.5345,0.4186,0.4706,0.7143
+age_band,35-44,131,0.4841,0.4844,0.2,0.4286,0.8247
+age_band,45-54,90,0.5803,0.5846,0.6,0.4615,0.6923
+age_band,55+,101,0.4741,0.4889,0.3103,0.4615,0.6949
+age_band,<=34,132,0.5178,0.5042,0.32,0.4,0.7927
+metro_regional,Metro,346,0.5201,0.5201,0.3857,0.4082,0.7665
+metro_regional,Regional,108,0.5311,0.5241,0.3103,0.5,0.7619
+caregiving_proxy,0,133,0.5372,0.5331,0.3125,0.5,0.7867
+caregiving_proxy,1,321,0.51,0.5103,0.3881,0.3846,0.7581

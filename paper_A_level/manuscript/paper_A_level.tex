@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+
+\input{../../latex/preamble.tex}
+
+\title{\textbf{Designing Productive Hybrid Work Systems:\\An Interpretable Decision-Support Framework for Work Structure, Coordination, and Productivity}}
+\author{
+  Narges Nejad\textsuperscript{1} \and
+  Nima Molavi\textsuperscript{2} \and
+  Ruth Menjivar\textsuperscript{2}\\[0.5em]
+  \small
+  \textsuperscript{1}Department of Management and Marketing, Angelo State University, San Angelo, TX, USA\\
+  \textsuperscript{2}School of Cyber and Decision Sciences, California State University, San Bernardino, CA, USA
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Organizations continue to struggle with return-to-office and hybrid-work policy, yet the central managerial problem is not whether remote work is universally productive. It is how to \textbf{design} hybrid work systems that align task structure, coordination requirements, technology support, autonomy, and employee well-being. Drawing on Socio-Technical Systems and Work Design perspectives, this study develops an interpretable decision-support framework for productive hybrid work-system design using public data only. Employee-level data come from the NSW Remote Working Survey (2020 and 2021). Occupation-level indicators are constructed from O*NET work-context and task data. The outcome is \textbf{self-reported productivity} when working remotely relative to onsite work. The empirical strategy combines cross-wave descriptive analysis, theory-driven multinomial models, interpretable gradient boosting and random forest models, SHAP-based explanation, and latent profile analysis. Temporal comparisons test whether predictors of perceived productivity shifted from emergency remote work (2020) to stabilized hybrid design (2021). Findings are expected to show that perceived productivity depends on \textbf{alignment} among work location, coordination, policy fit, autonomy, and occupational task characteristics. The paper contributes a work-system design perspective, a public multi-source empirical architecture, and managerial decision rules. Causal claims are avoided.
+
+\medskip
+\noindent\textbf{Keywords:} hybrid work; work-system design; socio-technical systems; decision support; O*NET; interpretable machine learning; SHAP
+\end{abstract}
+
+\section{Introduction}
+
+Return-to-office mandates and hybrid-work experiments have become a defining challenge for operations and technology leaders. Yet the managerial problem is no longer whether employees can work remotely at all. The problem is how to \textbf{design productive hybrid work systems} that align task requirements, coordination routines, technology infrastructure, autonomy, and employee experience.
+
+Existing debates often frame remote work as a binary question: is it productive or not? This average-effects framing is insufficient for operations management because it treats work location as the primary lever while ignoring \textbf{work-system design}---how tasks, coordination, technology, policy, and human factors are configured together.
+
+We argue that hybrid-work productivity is best understood as a \textbf{socio-technical alignment problem}. When remote or hybrid intensity fits occupational task characteristics, coordination needs, organizational support, and employee autonomy, self-reported productivity is more likely to be favorable. When these elements are misaligned---for example, high remote intensity in coordination-intensive roles with weak collaboration support---productivity perceptions suffer.
+
+This study addresses that gap using \textbf{public data only}: the NSW Remote Working Survey (2020 and 2021), enriched with O*NET occupation-level indicators. Theoretically, we draw on Socio-Technical Systems theory, Work Design theory, and Job Demands--Resources theory. Empirically, we combine theory-driven regression, interpretable machine learning, SHAP analysis, and latent profile analysis to identify hybrid work-system profiles and translate findings into a decision-support framework.
+
+\subsection{Research Questions}
+
+\textbf{RQ1.} How do work-structure design, organizational support, coordination conditions, occupational task characteristics, and employee well-being jointly explain variation in self-reported productivity in hybrid work systems?
+
+\textbf{RQ2.} How do occupation-level task characteristics shape the relationship between remote/hybrid work intensity and self-reported productivity?
+
+\textbf{RQ3.} What empirically distinct hybrid work-system profiles emerge, and how do they differ in self-reported productivity outcomes?
+
+\textbf{RQ4.} How can interpretable machine learning translate multi-source public data into managerial decision rules for hybrid work-system design?
+
+\subsection{Contributions}
+
+\textbf{Theoretical.} We reconceptualize hybrid work as a socio-technical work-system design problem rather than a location choice.
+
+\textbf{Methodological.} We combine public employee survey data with O*NET occupation-level indicators, interpretable ML, and a 2020--2021 temporal comparison.
+
+\textbf{Managerial.} We provide a decision-support framework with design rules for autonomy, coordination, policy fit, and occupational suitability.
+
+\section{Theory and Hypotheses}
+
+\subsection{Socio-Technical Work Systems}
+
+Hybrid work is a socio-technical system comprising technical (digital tools, infrastructure), social (coordination, policy, culture), task (interdependence, analyzability), and environmental (location, household) subsystems. Performance emerges from fit among subsystems, not from location alone \cite{trist1951,parker2017}.
+
+\subsection{Work Design and Job Demands--Resources}
+
+Work Design Theory emphasizes autonomy, feedback, and social support as drivers of motivation and performance \cite{hackman1976,morgeson2006}. JD-R theory posits that resources (autonomy, support) and demands (coordination load) jointly predict performance perceptions \cite{bakker2017}.
+
+\subsection{Hypotheses}
+
+\begin{itemize}[noitemsep]
+  \item \textbf{H1 (Preference fit):} Greater alignment between actual and preferred remote-work intensity is positively associated with higher self-reported productivity.
+  \item \textbf{H2 (Autonomy):} Higher employee autonomy over remote-work amount and scheduling is positively associated with higher self-reported productivity.
+  \item \textbf{H3 (Coordination):} Lower collaboration quality and higher coordination intensity are negatively associated with self-reported productivity, especially at high remote intensity.
+  \item \textbf{H4 (Organizational support):} Higher policy fit, preparedness, and encouragement are positively associated with higher self-reported productivity.
+  \item \textbf{H5 (Remote suitability moderation):} Occupation-level remote-work suitability moderates the association between remote intensity and productivity.
+  \item \textbf{H6 (Coordination moderation):} Occupation-level coordination intensity weakens the positive association between remote intensity and productivity.
+  \item \textbf{H7 (Well-being):} Employee well-being is positively associated with self-reported productivity and partially explains work-system design associations.
+\end{itemize}
+
+\section{Data and Methods}
+
+\subsection{Public Data Sources}
+
+\begin{itemize}[noitemsep]
+  \item NSW Remote Working Survey 2020 ($N \approx 1{,}507$)
+  \item NSW Remote Working Survey 2021 ($N \approx 1{,}512$)
+  \item O*NET Database (occupation-level work context and tasks)
+  \item ATUS (optional descriptive validation)
+\end{itemize}
+
+\subsection{Sample and Harmonization}
+
+Both waves were harmonized into a pooled dataset with a wave indicator. Occupation labels were mapped to eight major groups (2020: 8 broad categories; 2021: 42 detailed labels collapsed to the same 8 families). Productivity responses were parsed into three classes: same (0), less (1), more (2).
+
+\subsection{O*NET Enrichment and Crosswalk}
+
+O*NET indicators include remote-work suitability, coordination intensity, task interdependence, face-to-face need, digital intensity, and occupational autonomy. NSW occupation categories were mapped to O*NET SOC codes via a transparent crosswalk with confidence ratings (high/medium/low). Sensitivity analyses compare broad vs.\ narrow mappings.
+
+\subsection{Empirical Strategy}
+
+\textbf{Multinomial logistic regression} tests H1--H7 with interaction terms for occupational moderation and wave interactions (2020 vs.\ 2021).
+
+\textbf{Interpretable ML} (Gradient Boosting, Random Forest) with pipeline preprocessing, class weights, and 5-fold stratified CV. Metrics: balanced accuracy, macro F1.
+
+\textbf{SHAP analysis} for global and class-specific feature importance, dependence plots, and interaction effects.
+
+\textbf{Latent profile analysis} to discover hybrid work-system profiles from employee and occupation-level indicators.
+
+\textbf{Robustness:} alternative outcomes, wave-specific models, with/without O*NET, crosswalk sensitivity.
+
+\section{Results}
+
+\textit{Note: Empirical results below will be populated when the A-level analysis pipeline is complete. Structure follows the pre-registered analysis plan.}
+
+\subsection{Descriptive Statistics and 2020 vs.\ 2021 Comparison}
+
+Table~\ref{tab:desc_wave} summarizes pooled descriptive statistics by survey wave ($N = 3{,}019$). The share reporting higher self-reported productivity increased from 53.5\% (2020) to 63.9\% (2021), while mean recent remote-work intensity declined (68.3\% to 55.0\%). Collaboration and organizational preparedness ratings were slightly lower in 2021.
+
+\begin{table}[H]
+\centering
+\caption{Descriptive statistics by survey wave}
+\label{tab:desc_wave}
+\begin{tabular}{lrrrrrr}
+\toprule
+Wave & $N$ & \% Less & \% Same & \% More & Mean Remote \% & Mean Collab. \\
+\midrule
+2020 & 1,507 & 17.5 & 29.0 & 53.5 & 68.3 & 4.02 \\
+2021 & 1,512 & 14.3 & 21.8 & 63.9 & 55.0 & 3.83 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Mean organizational preparedness: 4.04 (2020) vs.\ 3.81 (2021). Mean preference--actual remote-work fit (absolute gap): 30.4 (2020) vs.\ 14.9 (2021).
+
+\subsection{Multinomial Regression Results}
+
+Baseline Model A (pooled $N = 2{,}699$ after listwise deletion) shows that higher collaboration ratings are associated with higher odds of reporting ``more productive'' relative to ``same'' ($\beta = 0.26$, $p < 0.001$), while higher organizational preparedness is associated with lower odds of ``more productive'' ($\beta = -0.18$, $p = 0.001$). The 2021 wave indicator is positive and significant for the ``more productive'' contrast ($\beta = 0.51$, $p < 0.001$). Preference--actual remote-work fit is associated with higher odds of ``less productive'' ($\beta = 0.008$, $p = 0.004$). Full coefficients are exported to \texttt{tables/paper\_A/table4\_multinomial\_logit.csv}.
+
+\subsection{Interpretable ML Performance}
+
+On the pooled harmonized sample ($N = 3{,}019$), hold-out accuracy is 61\% (Random Forest) and 52\% (Gradient Boosting); Gradient Boosting achieves higher balanced accuracy (0.51 vs.\ 0.46). Cross-validated mean accuracy is 61\% for both models. Results suggest moderate predictive signal with persistent minority-class difficulty.
+
+\todo{Table 3: Full formatted table in manuscript; SHAP and profile analyses pending}
+
+\subsection{SHAP Feature Importance}
+
+\todo{Figure 3: Global SHAP summary; class-specific drivers}
+
+\subsection{Occupational Moderation}
+
+\todo{Remote suitability x remote intensity; coordination intensity x remote intensity}
+
+\subsection{Hybrid Work-System Profiles}
+
+\todo{Figure 4 and Table 5: LPA solution; profile centroids; productivity by profile}
+
+\subsection{Robustness Checks}
+
+\todo{Table 3 Panel B: Sensitivity summary}
+
+\section{Decision-Support Framework}
+
+We propose a five-stage cycle for hybrid work-system design:
+
+\begin{enumerate}
+  \item \textbf{Diagnose} work-system profile (survey + O*NET + profile assignment)
+  \item \textbf{Identify} productivity constraints (SHAP-ranked misalignment types)
+  \item \textbf{Match} interventions to constraints
+  \item \textbf{Recommend} hybrid design choices (intensity, sync windows, autonomy rules)
+  \item \textbf{Monitor} outcomes over time
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{Illustrative managerial decision rules (to be validated empirically)}
+\small
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Condition & Recommended design action \\
+\midrule
+High coordination + low collaboration + high remote \% & Structured hybrid; redesign coordination routines \\
+Low autonomy + high remote preference & Increase schedule discretion \\
+Poor policy fit + high remote intensity & Revise remote-work policy \\
+Low remote suitability + high remote intensity & Hybrid/onsite support or task redesign \\
+High preference fit + high support + high suitability & Maintain flexible hybrid arrangement \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Discussion}
+
+Hybrid work should be treated as an \textbf{operating system} with interdependent components---tasks, technology, coordination, policy, and human experience---rather than as a single lever (days in office). Coordination intensity and autonomy should be designed jointly. Organizational preparedness and policy fit appear increasingly important as organizations move from emergency remote work to deliberate hybrid design.
+
+Interpretable analytics are most valuable when they identify \textbf{misalignment types}---policy friction, coordination breakdown, occupational misfit---rather than when they maximize classification accuracy alone.
+
+\subsection{Limitations}
+
+Self-reported productivity, cross-sectional public data, NSW geographic scope, and U.S.-based O*NET enrichment limit causal and external validity. Findings should inform work-system design hypotheses for field testing.
+
+\subsection{Future Research}
+
+Field experiments on coordination redesign, objective productivity measures, and multi-region replication.
+
+\section{Conclusion}
+
+This paper develops a theory-driven, public-data-enriched, interpretable decision-support framework for designing productive hybrid work systems. It is distinct from applied ML classification studies by emphasizing work-system alignment, occupational contingency, temporal evolution, and managerial design rules rather than algorithm ranking.
+
+\begin{thebibliography}{99}
+
+\bibitem{trist1951} Trist, E. L., \& Bamforth, K. W. (1951). Some social and psychological consequences of the longwall method. \textit{Human Relations}.
+
+\bibitem{parker2017} Parker, S. K., Van den Broeck, A., \& Holman, D. (2017). Work design influences. \textit{Annual Review of Organizational Psychology and Organizational Behavior}.
+
+\bibitem{hackman1976} Hackman, J. R., \& Oldham, G. R. (1976). Motivation through the design of work. \textit{Organizational Behavior and Human Performance}.
+
+\bibitem{morgeson2006} Morgeson, F. P., \& Humphrey, S. E. (2006). The Work Design Questionnaire. \textit{Journal of Applied Psychology}.
+
+\bibitem{bakker2017} Bakker, A. B., \& Demerouti, E. (2017). Job demands--resources theory. \textit{Journal of Occupational Health Psychology}.
+
+\end{thebibliography}
+
+\end{document}

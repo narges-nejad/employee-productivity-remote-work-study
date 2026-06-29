@@ -1,0 +1,8 @@
+block,n_features,macro_f1_mean,macro_f1_std,macro_f1_ci_low,macro_f1_ci_high,balanced_accuracy_mean,balanced_accuracy_std,balanced_accuracy_ci_low,balanced_accuracy_ci_high,n_folds
+work_structure,5,0.4025,0.0232,0.3934,0.411,0.4195,0.0259,0.409,0.4298,25
+job_context,2,0.2349,0.0286,0.2237,0.2453,0.3448,0.0232,0.336,0.353,25
+org_support,3,0.3558,0.0253,0.3455,0.3656,0.3794,0.0284,0.3684,0.3905,25
+autonomy_collaboration,3,0.3678,0.0236,0.3591,0.3766,0.3922,0.0253,0.3828,0.4017,25
+wellbeing,3,0.4847,0.0235,0.4743,0.4941,0.5077,0.0282,0.4954,0.5188,25
+all_except_wellbeing,13,0.4379,0.0277,0.4274,0.4495,0.4433,0.0283,0.4322,0.4546,25
+full_16,16,0.5216,0.0294,0.5099,0.5332,0.527,0.031,0.5145,0.5395,25

@@ -1,0 +1,71 @@
+model,balancing,supports_class_weight,class_weight_applied,resampling_applied,sampler,notes
+Majority Class,default,False,False,False,,baseline; no class_weight parameter
+Stratified Random,default,False,False,False,,baseline; no class_weight parameter
+Multinomial Logit,default,True,False,False,,
+Elastic Net Logit,default,True,False,False,,
+SVM (RBF),default,True,False,False,,legacy paper uses balanced
+Random Forest,default,True,False,False,,legacy paper uses balanced
+Gradient Boosting,default,False,False,False,,uses sample_weight in legacy/class_weighted; no class_weight parameter
+KNN,default,False,False,False,,no class_weight in sklearn KNN; no class_weight parameter
+MLP,default,False,False,False,,no class_weight in sklearn MLP; no class_weight parameter
+XGBoost,default,False,False,False,,class_weighted via sample_weight; no class_weight parameter
+LightGBM,default,True,False,False,,
+CatBoost,default,True,False,False,,auto_class_weights when class_weighted
+Balanced Random Forest,default,False,False,False,,imbalance handled internally; no class_weight parameter
+Majority Class,class_weighted,False,False,False,,baseline
+Stratified Random,class_weighted,False,False,False,,baseline
+Multinomial Logit,class_weighted,True,True,False,,
+Elastic Net Logit,class_weighted,True,True,False,,
+SVM (RBF),class_weighted,True,True,False,,legacy paper uses balanced
+Random Forest,class_weighted,True,True,False,,legacy paper uses balanced
+Gradient Boosting,class_weighted,False,True,False,,uses sample_weight in legacy/class_weighted
+KNN,class_weighted,False,False,False,,no class_weight in sklearn KNN
+MLP,class_weighted,False,False,False,,no class_weight in sklearn MLP
+XGBoost,class_weighted,False,True,False,,class_weighted via sample_weight
+LightGBM,class_weighted,True,True,False,,
+CatBoost,class_weighted,True,True,False,,auto_class_weights when class_weighted
+Balanced Random Forest,class_weighted,False,False,False,,imbalance handled internally
+Multinomial Logit,resample_ros,True,False,True,RandomOverSampler,may fail with some samplers
+Elastic Net Logit,resample_ros,True,False,True,RandomOverSampler,
+SVM (RBF),resample_ros,True,False,True,RandomOverSampler,legacy paper uses balanced
+Random Forest,resample_ros,True,False,True,RandomOverSampler,legacy paper uses balanced
+Gradient Boosting,resample_ros,False,False,True,RandomOverSampler,uses sample_weight in legacy/class_weighted
+KNN,resample_ros,False,False,True,RandomOverSampler,no class_weight in sklearn KNN
+MLP,resample_ros,False,False,True,RandomOverSampler,no class_weight in sklearn MLP
+XGBoost,resample_ros,False,False,True,RandomOverSampler,class_weighted via sample_weight
+LightGBM,resample_ros,True,False,True,RandomOverSampler,
+CatBoost,resample_ros,True,False,True,RandomOverSampler,auto_class_weights when class_weighted
+Balanced Random Forest,resample_ros,False,False,True,RandomOverSampler,imbalance handled internally
+Multinomial Logit,resample_rus,True,False,True,RandomUnderSampler,may fail with some samplers
+Elastic Net Logit,resample_rus,True,False,True,RandomUnderSampler,
+SVM (RBF),resample_rus,True,False,True,RandomUnderSampler,legacy paper uses balanced
+Random Forest,resample_rus,True,False,True,RandomUnderSampler,legacy paper uses balanced
+Gradient Boosting,resample_rus,False,False,True,RandomUnderSampler,uses sample_weight in legacy/class_weighted
+KNN,resample_rus,False,False,True,RandomUnderSampler,no class_weight in sklearn KNN
+MLP,resample_rus,False,False,True,RandomUnderSampler,no class_weight in sklearn MLP
+XGBoost,resample_rus,False,False,True,RandomUnderSampler,class_weighted via sample_weight
+LightGBM,resample_rus,True,False,True,RandomUnderSampler,
+CatBoost,resample_rus,True,False,True,RandomUnderSampler,auto_class_weights when class_weighted
+Balanced Random Forest,resample_rus,False,False,True,RandomUnderSampler,imbalance handled internally
+Multinomial Logit,resample_smote,True,False,True,SMOTE,may fail with some samplers
+Elastic Net Logit,resample_smote,True,False,True,SMOTE,
+SVM (RBF),resample_smote,True,False,True,SMOTE,legacy paper uses balanced
+Random Forest,resample_smote,True,False,True,SMOTE,legacy paper uses balanced
+Gradient Boosting,resample_smote,False,False,True,SMOTE,uses sample_weight in legacy/class_weighted
+KNN,resample_smote,False,False,True,SMOTE,no class_weight in sklearn KNN
+MLP,resample_smote,False,False,True,SMOTE,no class_weight in sklearn MLP
+XGBoost,resample_smote,False,False,True,SMOTE,class_weighted via sample_weight
+LightGBM,resample_smote,True,False,True,SMOTE,
+CatBoost,resample_smote,True,False,True,SMOTE,auto_class_weights when class_weighted
+Balanced Random Forest,resample_smote,False,False,True,SMOTE,imbalance handled internally
+Multinomial Logit,resample_smotenc,True,False,True,SMOTENC,may fail with some samplers
+Elastic Net Logit,resample_smotenc,True,False,True,SMOTENC,
+SVM (RBF),resample_smotenc,True,False,True,SMOTENC,legacy paper uses balanced
+Random Forest,resample_smotenc,True,False,True,SMOTENC,legacy paper uses balanced
+Gradient Boosting,resample_smotenc,False,False,True,SMOTENC,uses sample_weight in legacy/class_weighted
+KNN,resample_smotenc,False,False,True,SMOTENC,no class_weight in sklearn KNN
+MLP,resample_smotenc,False,False,True,SMOTENC,no class_weight in sklearn MLP
+XGBoost,resample_smotenc,False,False,True,SMOTENC,class_weighted via sample_weight
+LightGBM,resample_smotenc,True,False,True,SMOTENC,
+CatBoost,resample_smotenc,True,False,True,SMOTENC,auto_class_weights when class_weighted
+Balanced Random Forest,resample_smotenc,False,False,True,SMOTENC,imbalance handled internally

@@ -1,0 +1,6 @@
+step,n_features,macro_f1_mean,macro_f1_std,macro_f1_ci_low,macro_f1_ci_high,balanced_accuracy_mean,balanced_accuracy_std,balanced_accuracy_ci_low,balanced_accuracy_ci_high
+work_structure,5,0.4025,0.0232,0.3934,0.411,0.4195,0.0259,0.409,0.4298
+job_context,7,0.3964,0.02,0.3888,0.4042,0.4149,0.024,0.4053,0.4246
+org_support,10,0.4173,0.0218,0.4089,0.4252,0.4251,0.0225,0.4158,0.4334
+autonomy_collaboration,13,0.4354,0.0303,0.4242,0.4479,0.44,0.0302,0.4289,0.4522
+wellbeing,16,0.5216,0.0285,0.5096,0.5334,0.5275,0.0304,0.5153,0.5403

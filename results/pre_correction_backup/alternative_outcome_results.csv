@@ -1,0 +1,23 @@
+outcome_type,model,mae,quadratic_kappa,rmse,r2,spearman_rho,auprc,balanced_accuracy
+ordinal_3class,Ordinal LogisticAT,0.5529,0.1321,,,,,
+ordinal_3class,Ordinal LogisticIT,0.6045,0.0713,,,,,
+signed_score_regression,Elastic Net,0.1769,,0.2152,0.1997,-0.0944,,
+signed_score_regression,Random Forest Reg,0.173,,0.2151,0.1999,-0.1237,,
+signed_score_regression,Gradient Boosting Reg,0.1749,,0.2183,0.1766,-0.0903,,
+signed_score_regression,XGBoost Reg,0.1854,,0.2353,0.0418,-0.1013,,
+binary_more_vs_not,Majority Class,,,,,,0.6389,0.5
+binary_more_vs_not,Stratified Random,,,,,,0.6389,0.5031
+binary_more_vs_not,Multinomial Logit,,,,,,0.8092,0.6732
+binary_more_vs_not,Elastic Net Logit,,,,,,0.8092,0.6736
+binary_more_vs_not,SVM (RBF),,,,,,0.814,0.6746
+binary_more_vs_not,Random Forest,,,,,,0.822,0.6878
+binary_more_vs_not,Gradient Boosting,,,,,,0.814,0.6575
+binary_more_vs_not,KNN,,,,,,0.7745,0.6114
+binary_less_vs_not,Majority Class,,,,,,0.1429,0.5
+binary_less_vs_not,Stratified Random,,,,,,0.1429,0.4923
+binary_less_vs_not,Multinomial Logit,,,,,,0.4354,0.6889
+binary_less_vs_not,Elastic Net Logit,,,,,,0.438,0.6885
+binary_less_vs_not,SVM (RBF),,,,,,0.4073,0.6603
+binary_less_vs_not,Random Forest,,,,,,0.4591,0.6653
+binary_less_vs_not,Gradient Boosting,,,,,,0.4731,0.6256
+binary_less_vs_not,KNN,,,,,,0.3613,0.5531

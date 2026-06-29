@@ -1,0 +1,6 @@
+model,mae,mse
+KNN,0.577,1.018
+Random Forest,0.588,1.024
+Gradient Boosting,0.65,1.099
+MLP,0.661,1.145
+SVM (RBF),0.703,1.214

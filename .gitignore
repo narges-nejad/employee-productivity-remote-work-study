@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# LaTeX
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.cursor/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local data copies (reviewers download from Data.NSW)
+data/raw/*.csv
+
+# Legacy local dataset folder (optional; omit from anonymized repo)
+# Dataset - Ruth Menjivar/

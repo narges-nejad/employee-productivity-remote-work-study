@@ -1,0 +1,27 @@
+balancing,model,macro_f1,rank
+class_weighted,Random Forest,0.5215612681562602,1
+class_weighted,CatBoost,0.5171029849789375,2
+class_weighted,LightGBM,0.5105438301174239,3
+class_weighted,Gradient Boosting,0.5065578123345965,4
+class_weighted,Balanced Random Forest,0.5059505283172077,5
+default,Balanced Random Forest,0.5059505283172077,6
+class_weighted,XGBoost,0.5055418268313285,7
+default,LightGBM,0.5038263943092074,8
+default,XGBoost,0.49242590964699856,9
+default,Gradient Boosting,0.4913556880446548,10
+class_weighted,SVM (RBF),0.47940054169717955,11
+class_weighted,Multinomial Logit,0.47632462052300506,12
+class_weighted,Elastic Net Logit,0.47626924305395996,13
+class_weighted,MLP,0.4529834695237468,14
+default,MLP,0.4529834695237468,15
+default,CatBoost,0.4492433959102199,16
+default,Random Forest,0.4437142738221299,17
+class_weighted,KNN,0.4252912805077881,18
+default,KNN,0.4252912805077881,19
+default,Elastic Net Logit,0.4251815180270593,20
+default,Multinomial Logit,0.4236673978262293,21
+default,SVM (RBF),0.387043806299559,22
+default,Stratified Random,0.3341708782534759,23
+class_weighted,Stratified Random,0.3341708782534759,24
+class_weighted,Majority Class,0.25988692336488795,25
+default,Majority Class,0.25988692336488795,26

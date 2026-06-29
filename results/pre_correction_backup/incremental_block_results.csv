@@ -1,0 +1,6 @@
+step,n_features,macro_f1,balanced_accuracy
+work_structure,5,0.391,0.4042
+job_context,7,0.3804,0.3908
+org_support,10,0.4069,0.4151
+autonomy_collaboration,13,0.4268,0.4353
+wellbeing,16,0.5237,0.5299

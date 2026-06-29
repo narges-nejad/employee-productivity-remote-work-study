@@ -1,0 +1,6 @@
+model,accuracy,balanced_accuracy,macro_precision,macro_recall,macro_f1,weighted_f1
+SVM (RBF),0.5529,0.494,0.4792,0.494,0.4773,0.5744
+Random Forest,0.63,0.52,0.5257,0.52,0.5225,0.6314
+Gradient Boosting,0.5749,0.5015,0.4853,0.5015,0.4864,0.5944
+KNN,0.6432,0.3954,0.5226,0.3954,0.3889,0.5653
+MLP,0.5815,0.4447,0.455,0.4447,0.4489,0.5732

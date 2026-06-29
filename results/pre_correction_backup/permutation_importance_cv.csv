@@ -1,0 +1,17 @@
+predictor,importance_mean
+Feel_Better_Remote_5pt,0.1235645599848466
+Feel_Better_InPerson_5pt,0.01318073499368476
+Breaks_Remote_5pt,0.009264774975784745
+Preferred_Remote_Pct_Last_Year,0.008754628854280655
+Remote_Pct_This_Year,0.008049275856265393
+Hours_Working_Remote,0.0061730241539012356
+Autonomy_Amount_Remote_5pt,0.0033853855056633075
+Collaboration_Remote_5pt,0.003083518801199346
+Org_Preparedness_5pt,0.0024263714917414246
+Autonomy_Days_Remote_5pt,0.0021301801953675214
+Industry_3cat,0.0012902674796481347
+Policy_Fit_5pt,0.000766563008939734
+Occupation_3cat,0.0005271760682858535
+Hours_Working_Onsite,-0.0003910654853322173
+Org_Encouraged_Remote_5pt,-0.0007037063094618255
+Remote_Pct_Last_Year,-0.0013821715644441843

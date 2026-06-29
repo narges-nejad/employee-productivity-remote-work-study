@@ -1,0 +1,46 @@
+# QC Checklist
+
+- [x] reproduction_log.md
+- [x] data_audit.csv
+- [x] model_results_all_folds.csv
+- [x] model_results_summary.csv
+- [x] balancing_audit.csv
+- [x] block_ablation_results.csv
+- [x] common_method_diagnostics.md
+- [x] alternative_outcome_results.csv
+- [x] alternative_outcome_sanity_checks.md
+- [x] calibration_metrics.csv
+- [x] calibration_figure_note.md
+- [x] calibration_reliability_bins.csv
+- [x] fairness_audit_notes.md
+- [x] nested_cv_status.md
+- [x] figure_label_audit.md
+- [x] table_note_audit.md
+- [x] final_empirical_summary_for_manuscript.md
+- [x] resampling_comparison_all_folds.csv
+- [x] figure: class_distribution.png
+- [x] figure: model_comparison_macro_f1.png
+- [x] figure: conceptual_framework.png
+- [x] figure: shap_bar_best_model.png
+- [x] figure: permutation_importance_cv.png
+- [x] figure: calibration_plot.png
+- [x] figure: confusion_matrix_accuracy_leader.png
+- [x] figure: confusion_matrix_best_balanced_model.png
+- [x] Reproduction PASS
+- [x] N = 1,512 reproduced
+- [x] Class distribution reproduced
+- [x] Main CV fold count = 25 per model/setting
+- [x] cv_label = 5x5 repeated stratified CV
+- [x] default ≠ class_weighted (KNN excluded)
+- [x] Resampling comparison includes all 6 settings
+- [x] nested_cv_status.md states nested CV not implemented
+- [x] Harman PC1 plausible (25.35%, not 0.14%)
+- [x] Block ablation uses 25 folds (5×5)
+- [x] Alternative outcome sanity checks passed
+- [x] KNN confusion matrix not labeled class-weighted
+- [x] Calibration title short (Reliability diagram: Random Forest)
+- [x] Figure-label audit all PASS
+- [x] Table-note audit PASS
+- [x] No overclaim phrases in scanned files
+
+## Overall: **PASS**

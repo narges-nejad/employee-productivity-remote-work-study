@@ -1,0 +1,393 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[hypertexnames=false]{hyperref}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\renewcommand{\thetable}{\Roman{table}}
+\usepackage[authoryear,round,longnamesfirst]{natbib}
+
+\graphicspath{{../../figures/paper_C/revised/}}
+
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,breaklinks=true}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setstretch{1.15}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+\newif\ifblindreview
+\blindreviewtrue
+\ifblindreview
+  \hypersetup{pdfauthor={Anonymous}, pdftitle={Responsible People Analytics for Remote-Work Decisions}}
+\fi
+
+\title{\textbf{Responsible People Analytics for Remote-Work Decisions}}
+\ifblindreview
+  \author{Author information removed for blind review}
+\else
+  \author{Ruth Menjivar \and Nima Molavi \and Narges Nejad}
+\fi
+\date{}
+
+\newcommand{\AnonRepoURL}{https://anonymous.4open.science/r/nsw-remote-productivity-benchmark-2021}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Purpose}---This study examines whether employee-perception survey data can support responsible people-analytics decisions about remote-work productivity.
+
+\noindent\textbf{Design/methodology/approach}---Using the public NSW Remote Working Survey 2021 ($N=1{,}512$), the study benchmarks statistical and machine-learning classifiers for self-reported perceived productivity classes (same, less, or more productive when working remotely relative to onsite work), not objective output, under default, class-weighted, and resampling protocols. Main evidence comes from 5$\times$5 repeated stratified cross-validation using macro F1 and balanced accuracy with fixed model specifications.
+
+\noindent\textbf{Findings}---Class-balanced separability is modest. Random Forest, CatBoost, and LightGBM form a leading cluster with overlapping confidence intervals (macro F1 $\approx 0.51$--0.52). Affective/well-being items, especially feeling better when working remotely, carry disproportionate signal (well-being block macro F1 0.485 vs.\ full model 0.522), consistent with construct overlap and possible common-method variance. Resampling does not materially change this conclusion.
+
+\noindent\textbf{Practical implications}---Managers should not use survey classifiers for individual employee evaluation, return-to-office enforcement, or surveillance. The benchmark supports aggregate survey auditing, measurement evaluation, and more cautious interpretation of people-analytics dashboards.
+
+\noindent\textbf{Originality}---The study provides a decision-oriented reporting standard for responsible HR analytics using employee-perception survey data.
+
+\medskip
+\noindent\textbf{Keywords:} people analytics; remote work; perceived productivity; class imbalance; construct validity; responsible AI
+
+\medskip
+\noindent\textbf{Article classification:} Research paper
+\end{abstract}
+
+\section{Introduction}
+
+Return-to-office and hybrid-work decisions are among the most consequential workforce-policy choices facing organizations today. Leaders must weigh employee preferences, coordination needs, real-estate costs, and perceived productivity effects, often with incomplete objective evidence at the employee level. Employee surveys are widely adopted because they are scalable, inexpensive, and timely. They can surface aggregate patterns in remote-work experience, organizational support, and self-reported effectiveness. Yet survey-based productivity measures capture \emph{perceived} productivity---employees' judgments relative to a reference state---rather than independently verified output \citep{donaldson2002,gibbs2021}.
+
+The managerial problem is not simply whether a model can classify survey responses, but whether managers can rely on such analytics when making workforce-policy decisions. This distinction matters for people analytics. When vendors or internal analytics teams present survey classifiers as decision tools, two methodological risks arise. First, under class imbalance, headline accuracy can be misleading: a model that predicts the majority class most of the time may appear successful while failing to identify employees who report lower or unchanged productivity \citep{he2009}. For decision-makers, the central risk is that a dashboard with acceptable headline accuracy may obscure weak minority-class detection and conceptual overlap between affective experience and perceived productivity. Second, when predictors and outcomes are collected on the same instrument, associations may reflect construct overlap or shared method variance rather than independent workplace structure \citep{podsakoff2003,richardson2009}. Affective items about feeling better when working remotely may be conceptually related to perceived productivity without providing independent evidence about objective performance.
+
+The remote-work literature has grown rapidly through experiments, administrative data, and large-scale surveys \citep{bloom2015,barrero2021,gibbs2021,bartik2025}. Much of this work examines average productivity effects, preferences, or descriptive associations. Less attention has been given to whether public employee-perception survey data support reliable \emph{multiclass}, \emph{class-balanced} prediction, and how such prediction should be reported in responsible HR analytics. Similarly, HR analytics and algorithmic decision-making research emphasizes governance, fairness, and transparency \citep{marler2017,tambe2019,ajunwa2021,leichtdeobald2019,bujold2023,capasso2024}, but practical decision-oriented benchmarks that connect decision reliability under class imbalance to construct validity remain scarce.
+
+This study addresses that gap with a decision-oriented open-data analytics benchmark. We evaluate whether commonly used remote-work survey variables distinguish self-reported productivity classes when evaluated with appropriate metrics and transparent validation. We compare interpretable baselines, legacy classifiers, and modern tabular models (XGBoost, LightGBM, CatBoost) under default (unweighted), class-weighted, and resampling protocols \citep{chen2016,ke2017,prokhorenkova2018,chawla2002}. Primary comparison uses macro F1 and balanced accuracy from 5$\times$5 repeated stratified cross-validation; accuracy is reported only as a supplementary metric. Model specifications are fixed; nested cross-validation for hyperparameter tuning was not performed.
+
+\textbf{RQ1.} To what extent can workplace-structure, job-context, organizational-support, autonomy, collaboration, and well-being variables distinguish self-reported productivity classes in remote and hybrid work?
+
+\textbf{RQ2.} Do stronger modern tabular models improve class-balanced prediction, or is separability limited by measurement design and construct validity?
+
+\textbf{RQ3.} How much recoverable signal comes from affective and well-being items compared with workplace-structure and organizational-support variables?
+
+\textbf{RQ4.} What reporting and validation standards should guide responsible HR analytics when employee-perception data inform remote-work policy?
+
+This study makes four contributions to governance-oriented people analytics for managerial decision-making. First, we provide a decision-oriented reporting standard for managers evaluating people-analytics claims based on employee survey data. Second, we show how accuracy-focused evaluation can mislead under imbalance and why managers and analytics teams should require class-balanced metrics such as macro F1, balanced accuracy, per-class recall, and calibration diagnostics. Third, we show that much of the recoverable signal is concentrated in affective and well-being items, consistent with construct overlap and possible common-method variance. Fourth, we translate these findings into responsible-use boundaries for people analytics, emphasizing aggregate measurement evaluation rather than individual employee classification. By linking class-balanced evaluation with construct-validity diagnostics, the study helps managers distinguish useful aggregate survey intelligence from analytics claims that are too weak for individual HR decisions.
+
+\section{Literature Review}
+
+\subsection{Remote and Hybrid Work Productivity}
+
+Remote-work productivity is inherently context-dependent. Task type, autonomy, coordination requirements, communication costs, home-work environment, managerial support, and hybrid design all shape how employees experience and perform remote work \citep{bloom2015,barrero2021,gibbs2021,bartik2025,aksoy2022}. Experimental and quasi-experimental studies often report average effects on output proxies, while survey research captures employee perceptions of effectiveness relative to onsite work. These literatures are complementary but not interchangeable.
+
+For HR analytics, it is essential to distinguish three measurement layers: \emph{objective productivity} (output per unit of input, administrative records, or controlled task measures), \emph{manager-rated performance} (supervisory judgments subject to their own biases), and \emph{self-reported perceived productivity} (employee judgments about whether they are more, less, or equally productive when working remotely). This study focuses on the third layer. Perceived productivity is managerially relevant for listening and policy design, but it should not be treated as a substitute for objective output when organizations make high-stakes individual decisions.
+
+Prior applied studies in employee productivity prediction often emphasize accuracy or vendor-facing leaderboard rankings \citep{razali2023,obiedat2022}. Few provide class-balanced multiclass benchmarks with construct-validity audits on public survey data. That omission creates a practical gap for HR leaders evaluating people-analytics products.
+
+\subsection{Perceived Productivity and Self-Report Measurement}
+
+Self-reported productivity can capture meaningful employee experience and perceived effectiveness \citep{donaldson2002,gajendran2007}. Employees may have valid insight into whether remote arrangements help or hinder their work, especially when objective metrics are unavailable. However, self-report measures are also vulnerable to reference-point differences, affect, satisfaction, social desirability, recall bias, and common-method effects when predictors are drawn from the same survey.
+
+In the present setting, the outcome compares perceived productivity when working remotely to a reference state (typically onsite work). Predictors include both structural workplace variables (remote-work intensity, hours, policy fit) and affective items (whether the employee feels better working remotely or in person). Strong association between affective predictors and perceived productivity may reflect genuine experiential connection, but it may also indicate that the model is partly recovering shared response style rather than independent structural signal. Responsible interpretation therefore requires block-level ablation and association diagnostics, not accuracy alone.
+
+\subsection{HR Analytics and Algorithmic Decision-Making}
+
+People analytics has expanded from descriptive reporting to predictive modeling for workforce planning, retention, engagement, performance management, and hybrid-work design \citep{marler2017,tambe2019}. Algorithmic HR systems can improve decision support when properly validated, but they also create governance risks related to fairness, transparency, privacy, employee trust, and punitive use \citep{ajunwa2021,leichtdeobald2019,bujold2023,capasso2024}. Recent responsible-AI guidance in employment contexts emphasizes that predictive tools should be audited, documented, and constrained by clear use boundaries.
+
+For survey-based productivity analytics, a critical distinction is between \emph{measurement evaluation} and \emph{deployment-ready classification}. Measurement evaluation asks whether survey items support distinguishable response patterns under appropriate metrics and validity checks. Deployment-ready classification implies that predictions are sufficiently reliable, fair, and construct-valid for individual-level HR action. This study provides evidence relevant to the former, not the latter.
+
+\subsection{Class Imbalance and Responsible Evaluation}
+
+Class imbalance is common in employee survey outcomes: one response category often dominates. In the present sample, 63.9\% of employees report being \emph{more} productive when working remotely. Under such skew, accuracy can be high even when minority classes are rarely detected \citep{he2009}. Macro F1 and balanced accuracy treat classes more symmetrically and are therefore more informative for multiclass HR reporting. Per-class recall is especially important when organizations care about employees who report unchanged or lower perceived productivity.
+
+Calibration also matters when predicted probabilities are interpreted as confidence. A well-calibrated model's predicted confidence should align with empirical accuracy within probability bins. Even modest separability can be reported responsibly if calibration, confusion matrices, and uncertainty intervals accompany point estimates. Finally, a majority-class baseline is necessary: without it, stakeholders cannot judge whether a model meaningfully outperforms naive prediction.
+
+\subsection{Construct Validity and Common-Method Variance}
+
+Construct validity asks whether measured variables capture the intended concepts and support appropriate inference \citep{podsakoff2003,richardson2009}. When predictors and outcomes are measured on the same survey at the same time, shared method variance can inflate associations. Formal tests such as Harman-style single-factor diagnostics and marker-variable checks are exploratory rather than definitive, but they can indicate whether a single latent factor explains a large share of predictor variance or whether marker variables weakly associated with the outcome show smaller associations than focal predictors.
+
+Feature-block ablation complements these diagnostics by asking which groups of variables---work structure, job context, organizational support, autonomy and collaboration, or well-being and affect---carry separable predictive signal. If a well-being block alone approaches full-model performance, the benchmark suggests that perceived productivity in this survey is strongly entangled with affective remote-work experience. That pattern is consistent with construct overlap and possible common-method variance, but it does not prove CMV.
+
+Figure~\ref{fig:concept} summarizes the study's conceptual logic for evaluating people-analytics claims. The framework separates structural and contextual survey blocks from affective/well-being items and links them to self-reported perceived productivity. The figure is intended as a decision-oriented, associational benchmark structure rather than a causal model.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{conceptual_framework.png}
+\caption{Conceptual framework linking survey predictor blocks, perceived productivity, and possible construct-overlap/common-method pathway. Gray arrows represent predictive/associational pathways evaluated in the benchmark, not causal effects. The red dashed arrow highlights possible construct overlap between affective survey items and perceived productivity. Source: Authors' own work.}
+\label{fig:concept}
+\end{figure}
+
+\section{Methodology}
+
+\subsection{Data and Sample}
+
+The analytic sample comes from the 2021 NSW Remote Working Survey ($N=1{,}512$), a public, de-identified cross-sectional employee survey \citep{datansw2021,nswipc2021}. The data are secondary and suitable for reproducible open-science benchmarking. Productivity responses were parsed from text into a signed score ranging from $-0.50$ to $+0.50$ and into three ordinal classes: same (330; 21.8\%), less (216; 14.3\%), and more (966; 63.9\%). As part of a replication audit aligned with the prior manuscript, the original 70/30 stratified hold-out split was reproduced with 1,058 training observations and 454 hold-out observations.
+
+\subsection{Outcome and Predictors}
+
+The outcome is \textbf{self-reported perceived productivity} relative to onsite work, not objective output. Sixteen workplace predictors were grouped into work structure (remote-work percentages and hours), job context (industry and occupation categories), organizational support (policy fit and preparedness), autonomy and collaboration, and well-being/affect (breaks and feel-better items). Demographic variables (gender, age band, metro/regional status, caregiving proxy) were retained for descriptive subgroup auditing only and were excluded from prediction models.
+
+\begin{table}[H]
+\centering
+\caption{Predictor groups (16 variables)}
+\label{tab:predictors}
+\small
+\begin{tabular}{ll}
+\toprule
+Group & Examples \\
+\midrule
+Work structure & Remote-work percentages; hours remote/onsite \\
+Job context & Industry and occupation (3-category remote-feasibility) \\
+Organizational support & Policy fit; preparedness; encouragement \\
+Autonomy \& collaboration & Autonomy items; collaboration item \\
+Well-being / affect & Breaks; feel-better remote/in-person items \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\small\textit{Source:} Authors' grouping of variables from the 2021 NSW Remote Working Survey.
+\end{table}
+
+\subsection{Preprocessing and Leakage Prevention}
+
+Median imputation and standardization were performed inside scikit-learn preprocessing pipelines fit on training folds only. Resampling methods (random over-sampling, random under-sampling, SMOTE, and SMOTENC for categorical features) were applied inside cross-validation training folds only. No test-fold information was used to fit preprocessing, balancing, resampling, or model parameters. A fixed random seed (42) was used throughout.
+
+\subsection{Models and Balancing Protocols}
+
+Models included majority-class and stratified-random baselines; multinomial and elastic-net logistic regression; support vector machines; Random Forest; Gradient Boosting; K-nearest neighbors (KNN); multilayer perceptrons; XGBoost; LightGBM; CatBoost; and Balanced Random Forest. Three balancing protocols were compared:
+\begin{itemize}[noitemsep]
+\item \textbf{Protocol 1 (default):} no class weights or sample weights, except where a model is internally imbalance-aware (e.g., Balanced Random Forest).
+\item \textbf{Protocol 2 (class-weighted):} balanced class weights or equivalent sample weights where supported; KNN and multilayer perceptrons do not support class-weight parameters in scikit-learn.
+\item \textbf{Protocol 3 (resampling):} ROS, RUS, SMOTE, and SMOTENC applied inside training folds for core tree and logistic models.
+\end{itemize}
+
+Deep tabular transformers were not included because required software dependencies were unavailable; this omission is noted but not central to the study's conclusions.
+
+\subsection{Validation Design}
+
+\textbf{Main evidence} came from repeated stratified 5-fold cross-validation with 5 repeats ($5 \times 5 = 25$ folds per model and protocol), yielding out-of-fold predictions for performance estimation. \textbf{Nested cross-validation for hyperparameter tuning was not implemented.} Results should therefore be interpreted as a robust benchmark of class-balanced separability under transparent, fixed model specifications, not as optimized leaderboard performance.
+
+A legacy 70/30 stratified hold-out split was retained solely for comparability with the prior manuscript. Hold-out metrics are reported for continuity but are not the primary basis for inference. Fixed hyperparameters were used for all models; no claim is made that reported performance represents the best achievable performance for each model family.
+
+\subsection{Performance Metrics}
+
+Primary metrics were macro F1 and balanced accuracy. Secondary metrics included accuracy, weighted F1, macro average precision, multiclass Brier score, expected calibration error (ECE), and confusion matrices. Accuracy was not used for model selection because it is misleading under the present class distribution. Macro F1 averages class-specific F1 scores and therefore penalizes poor minority-class detection. Balanced accuracy averages per-class recall and provides an intuitive complement for HR reporting.
+
+\subsection{Construct-Validity Diagnostics}
+
+Construct-validity analyses included bivariate association (Cram\'{e}r's $V$), exploratory PCA/Harman-style single-factor diagnostics, and marker-variable checks (metro/regional and organisation size). Feature-block ablation and incremental block analysis tested which predictor groups carried separable signal. Permutation importance used 5$\times$5 cross-validation with balanced-accuracy scoring. Exploratory SHAP analysis was conducted on a full-sample Random Forest fit; SHAP results are illustrative and not cross-validated.
+
+\section{Results}
+
+\subsection{Descriptive Statistics and Class Imbalance}
+
+Figure~\ref{fig:classdist} shows the skew toward the ``more productive'' class. A naive majority-class classifier achieves 63.9\% accuracy but only 33.3\% balanced accuracy on hold-out, illustrating why accuracy alone is insufficient for HR reporting. Employees reporting unchanged or lower perceived productivity represent meaningful minority groups for inclusive hybrid-work policy, yet they are easily ignored by accuracy-focused evaluation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{class_distribution.png}
+\caption{Distribution of self-reported productivity classes ($N=1{,}512$). Source: Authors' analysis of the 2021 NSW Remote Working Survey.}
+\label{fig:classdist}
+\end{figure}
+
+\subsection{Main Decision-Oriented Analytics Benchmark}
+
+Under the class-weighted protocol, Random Forest, CatBoost, and LightGBM formed a \textbf{leading cluster} with very similar class-balanced performance (Table~\ref{tab:cvleading}). Random Forest had the highest mean macro F1 (0.522; 95\% CI [0.510, 0.533]), while CatBoost (0.517; [0.505, 0.530]) and LightGBM (0.511; [0.498, 0.522]) were nearly tied; balanced-accuracy confidence intervals also overlapped. There is no decisive winner among the leading cluster (RQ2). Performance remained modest in absolute terms, especially for individual-level use.
+
+\begin{table}[H]
+\centering
+\caption{Leading cluster under class-weighted 5$\times$5 repeated stratified CV}
+\label{tab:cvleading}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & Macro F1 & Bal.\ acc. & Acc. & 95\% CI (macro F1) \\
+\midrule
+Random Forest & 0.522 & 0.527 & 0.624 & [0.510, 0.533] \\
+CatBoost & 0.517 & 0.540 & 0.600 & [0.505, 0.530] \\
+LightGBM & 0.511 & 0.531 & 0.588 & [0.498, 0.522] \\
+Gradient Boosting & 0.507 & 0.527 & 0.586 & [0.496, 0.517] \\
+XGBoost & 0.506 & 0.524 & 0.587 & [0.497, 0.515] \\
+Balanced RF & 0.506 & 0.521 & 0.594 & [0.496, 0.517] \\
+\midrule
+KNN & 0.425 & 0.421 & 0.653 & [0.414, 0.437] \\
+Majority class & 0.260 & 0.333 & 0.639 & [0.260, 0.260] \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\small\textit{Note:} Model rankings are not decisive; macro F1 confidence intervals overlap among Random Forest, CatBoost, and LightGBM.
+
+\small\textit{Source:} Authors' analysis of the 2021 NSW Remote Working Survey.
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{model_comparison_macro_f1.png}
+\caption{Model comparison (macro F1, class-weighted protocol, 5$\times$5 repeated stratified CV). Error bars: bootstrap 95\% confidence intervals. Source: Authors' analysis of the 2021 NSW Remote Working Survey.}
+\label{fig:macrof1}
+\end{figure}
+
+Modern boosting models did not materially outperform Random Forest on class-balanced metrics, suggesting that limited separability is not primarily a model-capacity problem (RQ2).
+
+\subsection{Effect of Balancing Protocol}
+
+Balancing protocol materially affected class-balanced metrics. Under the default (unweighted) protocol, Random Forest macro F1 fell to 0.444 compared with 0.522 under the class-weighted protocol, confirming that imbalance handling changes measured performance even when model architecture is unchanged. KNN illustrates why headline accuracy can be misleading under imbalance: mean cross-validated accuracy remained high (65.3\%) while macro F1 stayed weak (0.425), because KNN does not support class-weight parameters in scikit-learn and tends to favor the majority class. Improved balanced metrics under class weighting or resampling do not, however, make the models suitable for individual employee evaluation or deployment.
+
+\subsection{Resampling Comparison}
+
+Random over-sampling, random under-sampling, SMOTE, and SMOTENC were evaluated for core tree and logistic models. The strongest resampling result (SMOTE with CatBoost, macro F1 0.526) remained in the same range as the class-weighted leading cluster. Resampling therefore did not solve the underlying measurement problem: class-balanced separability remains modest (RQ2). The bottleneck appears to be measurement and construct overlap rather than imbalance treatment alone.
+
+\subsection{Hold-Out Comparability}
+
+The legacy 70/30 hold-out reproduced prior results from the earlier manuscript: KNN achieved the highest hold-out accuracy (0.643), while Random Forest achieved the highest macro F1 (0.523) and balanced accuracy (0.520). These figures are reported for continuity with the original analysis only; primary inference relies on repeated cross-validation.
+
+\subsection{Accuracy versus Class-Balanced Performance}
+
+Hold-out confusion matrices contrast the class-balanced leader (Random Forest, class-weighted hold-out) with the accuracy leader (KNN, default hold-out). The comparison illustrates why headline accuracy can be misleading under class imbalance:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.42\linewidth]{confusion_matrix_best_balanced_model.png}
+\includegraphics[width=0.42\linewidth]{confusion_matrix_accuracy_leader.png}
+\caption{Hold-out confusion matrices: Random Forest, class-weighted (left); KNN accuracy leader, default protocol (right). Source: Authors' analysis of the 2021 NSW Remote Working Survey.}
+\label{fig:cm}
+\end{figure}
+
+KNN predicted the majority class heavily, yielding weak minority-class recall despite high accuracy. HR dashboards that emphasize accuracy alone may therefore overstate model success while under-identifying employees who report unchanged or lower perceived productivity.
+
+\subsection{Alternative Outcome Specifications}
+
+Alternative outcome specifications were examined as robustness checks only. Ordinal logistic models yielded modest quadratic kappa (0.07--0.13). Signed-score regression achieved mean absolute error of approximately 0.17--0.19 with $R^2 \approx 0.20$ and Spearman $\rho \approx 0.43$--0.44. Binary ``more versus not-more'' models achieved higher area under the precision-recall curve (approximately 0.82 for Random Forest), but this partly reflects majority-class prevalence; ``less versus not-less'' performance remained weaker (AUPRC $\approx 0.46$). These analyses do not convert the survey into an objective productivity measure.
+
+\subsection{Feature Importance and Block Ablation}
+
+Permutation importance from 5$\times$5 repeated stratified cross-validation (balanced-accuracy scoring) indicated that the five-point feel-better-working-remotely item dominated other predictors. Block ablation using Random Forest under the class-weighted protocol showed that the well-being/affect block alone achieved macro F1 0.485 (95\% CI [0.474, 0.494]), approaching the full 16-feature model (0.522; [0.510, 0.533]). The all-except-well-being block reached 0.438, work structure alone 0.403, and job context alone 0.235 (RQ3). These interpretive implications for survey analytics suggest that workplace-structure and organizational-support variables added limited separable signal beyond affective items in this survey.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{block_ablation_results.png}
+\caption{Feature-block ablation (Random Forest, class-weighted, 5$\times$5 repeated stratified CV). Error bars: fold standard deviation. Source: Authors' analysis of the 2021 NSW Remote Working Survey.}
+\label{fig:block}
+\end{figure}
+
+Exploratory SHAP analysis on a full-sample Random Forest fit corroborated the dominance of affective items. SHAP is reported for illustration only and was not cross-validated.
+
+\subsection{Common-Method and Construct-Overlap Diagnostics}
+
+Cram\'{e}r's $V$ between the feel-better-working-remotely item and productivity class was 0.325. Exploratory PCA on standardized predictors yielded first-component variance of 25.35\% (cumulative PC1--PC3: 48.28\%). Marker variables showed weaker associations with the outcome (metro/regional $V=0.058$; organisation size $V=0.081$) than the focal affective item. These patterns are \emph{consistent with} construct overlap and possible common-method variance; they do not prove CMV (RQ3--RQ4).
+
+\subsection{Calibration}
+
+Random Forest multiclass calibration from 5$\times$5 out-of-fold predictions yielded mean Brier score 0.505 and expected calibration error 0.093. The reliability diagram (Figure~\ref{fig:cal}) summarizes confidence--accuracy alignment across bins. Calibration is a diagnostic tool only and does not establish deployment readiness.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{calibration_plot.png}
+\caption{Reliability diagram: Random Forest (class-weighted, 5$\times$5 repeated stratified out-of-fold predictions). Source: Authors' analysis of the 2021 NSW Remote Working Survey.}
+\label{fig:cal}
+\end{figure}
+
+\subsection{Descriptive Subgroup and Responsible-Use Audit}
+
+This descriptive subgroup audit uses hold-out predictions only (minimum cell size $n=30$). It showed modest variation in macro F1 across gender (female 0.520, male 0.525) and metro/regional status (metro 0.520, regional 0.531). Minority-class recall remained weak across subgroups. These audits are descriptive and underpowered for small cells; they support caution but are not fairness validation or deployment certification.
+
+\section{Discussion}
+
+\subsection{Implications for Remote and Hybrid Work Policy}
+
+This study does not show whether remote work objectively increases or decreases employee productivity. It shows that self-reported productivity classes in a public employee survey are only modestly separable from common workplace and well-being variables under class-balanced evaluation. That finding has direct policy relevance: survey analytics may inform aggregate listening, segment-level inquiry, and measurement evaluation, but they should not drive individual return-to-office decisions or employee ranking. Hybrid-work policy requires multiple evidence streams---qualitative feedback, operational metrics where available, and managerial judgment---not survey classifiers alone.
+
+\subsection{Why Stronger Models Did Not Solve the Measurement Problem}
+
+Random Forest, CatBoost, and LightGBM formed a leading cluster with overlapping confidence intervals. Resampling and modern tabular models did not fundamentally alter the modest-separability conclusion. When stronger algorithms, class weighting, and synthetic sampling all produce similar class-balanced performance ceilings, the limiting factor is likely measurement design rather than model capacity. For HR analytics vendors, this implies that better algorithms cannot substitute for better outcome definitions, independent validation data, or clearer construct separation.
+
+\subsection{Affective Signal and Construct Validity}
+
+The well-being and affect block carried the strongest block-level signal, and the feel-better-working-remotely item dominated permutation importance. One interpretation is that employees who feel better working remotely also report higher perceived productivity, reflecting genuine experiential connection. Another interpretation is that both items capture overlapping psychological content on the same survey, producing associations that are not independent of method or construct overlap. The responsible reading is not that well-being ``causes'' productivity in a causal sense, but that perceived productivity in this instrument is strongly entangled with affective remote-work experience. Block ablation and association diagnostics support that interpretation without proving common-method variance.
+
+\subsection{A Responsible People-Analytics Reporting Standard}
+
+Table~\ref{tab:reporting} proposes a minimum reporting standard for survey-based people-analytics benchmarks. The table specifies what to report, why each element matters, and how it supports responsible interpretation of employee-perception data.
+
+\begin{table}[H]
+\centering
+\caption{Minimum reporting standard for survey-based people analytics using employee-perception data}
+\label{tab:reporting}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth} Y Y@{}}
+\toprule
+Reporting element & Why it matters & What to report \\
+\midrule
+Class distribution and majority baseline &
+Reveals imbalance and the naive benchmark against which models should be judged &
+Class counts, percentages, and majority-class baseline accuracy \\
+Macro F1 and balanced accuracy &
+Reflect minority-class performance rather than headline accuracy alone &
+Mean, standard deviation or 95\% CI, and validation design (e.g., repeated stratified CV) \\
+Per-class recall and confusion matrices &
+Shows which employee groups are missed under class imbalance &
+Recall for each outcome class and the full confusion matrix \\
+Uncertainty intervals &
+Discourages decisive ranking claims when models perform similarly &
+Bootstrap or fold-based 95\% confidence intervals for primary metrics \\
+Calibration diagnostics &
+Evaluates whether predicted confidence aligns with empirical accuracy &
+Reliability diagram, Brier score, and expected calibration error (ECE) \\
+Feature-block ablation &
+Separates structural workplace signal from affective or well-being signal &
+Block-level macro F1 and balanced accuracy with uncertainty \\
+Construct-overlap / CMV diagnostics &
+Assesses whether same-survey constructs may overlap methodologically &
+Bivariate association (e.g., Cram\'{e}r's $V$), marker variables, exploratory PCA/Harman-style check \\
+Responsible-use statement &
+Prevents overextension to individual HR decisions or punitive monitoring &
+Permitted uses (aggregate listening, measurement evaluation) and prohibited uses \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\small\textit{Source:} Authors' own work.
+\end{table}
+
+\subsection{Managerial Implications}
+
+Managers and analytics teams evaluating people-analytics products should request the elements in Table~\ref{tab:reporting}, not accuracy alone. Before interpreting any survey-based productivity dashboard, managers should verify: (1) the class distribution and majority-class baseline; (2) macro F1 and balanced accuracy with uncertainty intervals; (3) per-class recall and confusion matrices; (4) whether affective or well-being items dominate the signal; (5) vendor governance documentation including validation design and prohibited uses; and (6) that individual employee evaluation, return-to-office enforcement, and surveillance are explicitly prohibited. Dashboards that highlight a single highest-accuracy model may obscure weak minority-class detection. Qualitative listening remains essential, especially for employees classified into ``same'' or ``less'' productivity categories with low recall. When independent performance measures exist, they should be used to validate whether survey classes align with externally observable outcomes before any operational use.
+
+\subsection{Governance and Ethical Boundaries}
+
+Survey-based productivity models should not be used for individual employee evaluation, punitive monitoring, return-to-office enforcement, or surveillance. Transparency with employees about how survey data are analyzed, documented model limitations, and human review of any aggregate findings are minimum governance expectations. Where organizations experiment with predictive analytics, model cards or reporting sheets should disclose validation design, primary metrics, subgroup limitations, and prohibited uses. The present benchmark supports measurement evaluation and aggregate survey auditing, not automated HR action at the individual level.
+
+\section{Limitations}
+
+Several limitations bound interpretation. First, the study uses a single public cross-sectional survey from NSW in 2021; generalizability to other regions, time periods, and organizational contexts may be limited, including pandemic-era conditions that shaped remote-work experience. Second, the outcome is self-reported perceived productivity, not objective output or manager-rated performance. Third, predictors and outcome were measured on the same instrument, raising construct-overlap and common-method concerns; CMV diagnostics are exploratory and not definitive.
+
+Fourth, the design is associational and does not support causal claims about remote work, well-being, or productivity. Fifth, no independent objective productivity measure was available for external validation. Sixth, model specifications were fixed and nested cross-validation for hyperparameter tuning was not performed; reported performance therefore does not represent optimized leaderboard performance, and resampling comparisons do not establish an upper performance bound.
+
+Seventh, SHAP analysis was exploratory and based on a full-sample fit rather than cross-validated explanation. Eighth, the fairness audit was a descriptive hold-out subgroup analysis with minimum cell-size thresholds and is not a full fairness validation. Ninth, some demographic and job-context variables are coarse categorizations that may mask heterogeneity within groups. Tenth, deep tabular transformers were excluded because software dependencies were unavailable.
+
+Future research should incorporate longitudinal designs, multi-source data, independent performance measures, richer task and job context, external validation cohorts, and pre-registered reporting standards for people-analytics benchmarks.
+
+\section{Conclusion}
+
+This study provides a responsible people-analytics benchmark and reporting standard for employee-perception survey data on self-reported remote-work productivity. Class-balanced separability is modest under 5$\times$5 repeated stratified cross-validation. A leading cluster of tabular models (Random Forest, CatBoost, and LightGBM) performs similarly and does not overcome minority-class weakness. Much recoverable signal is tied to affective self-report items, and results are consistent with construct overlap and possible common-method variance without proving CMV.
+
+For practice, the value of the benchmark is not that it identifies a deployable productivity classifier. Rather, it gives managers and analytics teams a concrete way to interrogate survey-based prediction claims: compare against a majority baseline, prioritize macro F1 and balanced accuracy, inspect minority-class recall, test whether affective items dominate the signal, and document prohibited uses before any policy interpretation. This shifts people-analytics evaluation from leaderboard performance toward measurement quality and governance.
+
+The main contribution is an evaluation and reporting standard---not a deployable classifier. Appropriate use is aggregate survey auditing and measurement evaluation, not individual employee decisions, return-to-office enforcement, or punitive HR monitoring.
+
+\section*{Data Availability}
+
+Replication code, preprocessing scripts, model outputs, and generated result tables are available in the anonymized replication repository at \href{https://anonymous.4open.science/r/nsw-remote-productivity-benchmark-2021}{anonymous.4open.science/r/nsw-remote-productivity-benchmark-2021}. The public 2021 NSW Remote Working Survey can be downloaded from the NSW open data portal \citep{datansw2021}. To reproduce the analysis, users should place the 2021 CSV in the documented raw-data path within the repository and run the supplied reproduction script. A permanent public archive will be provided upon acceptance.
+
+\bibliographystyle{apalike}
+\bibliography{paper_C_level_refs}
+
+\end{document}

@@ -1,0 +1,763 @@
+\documentclass[11pt,a4paper]{article}
+
+% Self-contained preamble (no external \input{} --- required for journal submission).
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage[numbers,sort&compress]{natbib}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\setstretch{1.15}
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+% Review mode: set \blindreviewfalse for camera-ready / single-blind journals.
+\newif\ifblindreview
+\blindreviewtrue
+\ifblindreview
+  \hypersetup{pdfauthor={Anonymous}, pdftitle={Manuscript under blind review}}
+\fi
+
+\begin{filecontents*}{paper_C_level_refs.bib}
+@misc{datansw2021,
+  author = {{NSW Government}},
+  title = {{NSW Remote Working Survey}},
+  year = {2021},
+  howpublished = {Data.NSW},
+  url = {https://data.nsw.gov.au/data/dataset/nsw-remote-working-survey},
+  note = {Accessed via the New South Wales open data portal}
+}
+@techreport{nswipc2021,
+  author = {{NSW Innovation and Productivity Council} and {NSW Productivity Commission}},
+  title = {{NSW Remote Working Insights 2: Why Hybrid Is Here to Stay and How to Seize the Opportunities}},
+  institution = {NSW Government},
+  address = {Sydney, Australia},
+  year = {2021}
+}
+@techreport{barrero2021,
+  author = {Barrero, Jose Maria and Bloom, Nicholas and Davis, Steven J.},
+  title = {Why Working from Home Will Stick},
+  institution = {National Bureau of Economic Research},
+  type = {Working Paper},
+  number = {28731},
+  year = {2021},
+  month = {October},
+  doi = {10.3386/w28731},
+  url = {https://www.nber.org/papers/w28731}
+}
+@article{bloom2024,
+  author = {Bloom, Nicholas},
+  title = {Working from Home Is Powering Productivity and Economic Growth},
+  journal = {Finance \& Development},
+  volume = {61},
+  number = {1},
+  pages = {12--15},
+  year = {2024},
+  publisher = {International Monetary Fund}
+}
+@article{bloom2015,
+  author = {Bloom, Nicholas and Liang, James and Roberts, John and Ying, Zhichun Jenny},
+  title = {Does Working from Home Work? Evidence from a {Chinese} Experiment},
+  journal = {Quarterly Journal of Economics},
+  volume = {130},
+  number = {1},
+  pages = {165--218},
+  year = {2015},
+  doi = {10.1093/qje/qju032}
+}
+@techreport{gibbs2021,
+  author = {Gibbs, Michael and Mengel, Friederike and Siemroth, Christoph},
+  title = {Work from Home and Productivity},
+  institution = {University of Chicago Becker Friedman Institute for Economics},
+  type = {Working Paper},
+  number = {2021-56},
+  year = {2021},
+  month = {October},
+  url = {https://bfi.uchicago.edu/working-paper/2021-56/},
+  note = {Becker Friedman Institute Working Paper 2021-56}
+}
+@misc{pabilonia2024,
+  author = {Pabilonia, Sabrina Wulff and Redmond, Jill Janocha},
+  title = {The Rise in Remote Work since the Pandemic and its Impact on Productivity},
+  year = {2024},
+  month = {October},
+  howpublished = {U.S. Bureau of Labor Statistics, Beyond the Numbers: Productivity},
+  volume = {13},
+  number = {8},
+  url = {https://www.bls.gov/opub/btn/volume-13/remote-work-productivity.htm}
+}
+@techreport{barrero2023,
+  author = {Barrero, Jose Maria and Bloom, Nicholas and Davis, Steven J.},
+  title = {The Evolution of Work from Home},
+  institution = {National Bureau of Economic Research},
+  type = {Working Paper},
+  number = {31686},
+  year = {2023},
+  month = {October},
+  doi = {10.3386/w31686},
+  url = {https://www.nber.org/papers/w31686}
+}
+@article{bartik2025,
+  author = {Bartik, Alexander W. and Cullen, Zo\"{e} B. and Glaeser, Edward L. and Luca, Michael and Stanton, Christopher T.},
+  title = {The Rise of Remote Work: Evidence on Productivity and Preferences from Firm and Worker Surveys},
+  journal = {Journal of Economics \& Management Strategy},
+  volume = {34},
+  number = {3},
+  pages = {759--772},
+  year = {2025},
+  doi = {10.1111/jems.12616}
+}
+@article{aksoy2022,
+  author = {Aksoy, Cevat Giray and Barrero, Jose Maria and Bloom, Nicholas and Davis, Steven J. and Dolls, Mathias and Zarate, Pablo},
+  title = {Working from Home Around the World},
+  journal = {Brookings Papers on Economic Activity},
+  volume = {2022},
+  number = {2},
+  pages = {69--119},
+  year = {2022},
+  doi = {10.1353/eca.2022.0017}
+}
+@article{gajendran2007,
+  author = {Gajendran, Ravi S. and Harrison, David A.},
+  title = {The Good, the Bad, and the Unknown About Telecommuting: Meta-Analysis of Psychological Mediators and Individual Consequences},
+  journal = {Journal of Applied Psychology},
+  volume = {92},
+  number = {6},
+  pages = {1524--1541},
+  year = {2007},
+  doi = {10.1037/0021-9010.92.6.1524}
+}
+@article{marler2017,
+  author = {Marler, Janet H. and Boudreau, John W.},
+  title = {An Evidence-Based Review of {HR} Analytics},
+  journal = {International Journal of Human Resource Management},
+  volume = {28},
+  number = {1},
+  pages = {3--26},
+  year = {2017},
+  doi = {10.1080/09585192.2016.1244699}
+}
+@article{tambe2019,
+  author = {Tambe, Prasanna and Cappelli, Peter and Yakubovich, Valery},
+  title = {Artificial Intelligence in Human Resources Management: Challenges and a Path Forward},
+  journal = {California Management Review},
+  volume = {61},
+  number = {4},
+  pages = {15--42},
+  year = {2019},
+  doi = {10.1177/0008125619867910}
+}
+@article{donaldson2002,
+  author = {Donaldson, Stewart I. and Grant-Vallone, Ellen J.},
+  title = {Understanding Self-Report Bias in Organizational Behavior Research},
+  journal = {Journal of Business and Psychology},
+  volume = {17},
+  number = {2},
+  pages = {245--260},
+  year = {2002},
+  doi = {10.1023/A:1016219531244}
+}
+@article{leichtdeobald2019,
+  author = {Leicht-Deobald, Ulrich and Busch, Thorsten and Schank, Christoph and Weibel, Antoinette and Schafheitle, Simon and Wildhaber, Isabelle and Kasper, Gabriel},
+  title = {The Challenges of Algorithm-Based {HR} Decision-Making for Personal Integrity},
+  journal = {Journal of Business Ethics},
+  volume = {160},
+  number = {2},
+  pages = {377--392},
+  year = {2019},
+  doi = {10.1007/s10551-019-04204-w}
+}
+@article{bujold2023,
+  author = {Bujold, Antoine and Roberge-Maltais, Isabelle and Parent-Rocheleau, Xavier and Boasen, Jared and S{\'e}n{\'e}cal, Sylvain and L{\'e}ger, Pierre-Majorique},
+  title = {Responsible Artificial Intelligence in Human Resources Management: A Review of the Empirical Literature},
+  journal = {AI and Ethics},
+  volume = {4},
+  pages = {1185--1200},
+  year = {2024},
+  doi = {10.1007/s43681-023-00325-1}
+}
+@article{capasso2024,
+  author = {Capasso, Marianna and Arora, Payal and Sharma, Deepshikha and Tacconi, Celeste},
+  title = {On the Right to Work in the Age of Artificial Intelligence: Ethical Safeguards in Algorithmic Human Resource Management},
+  journal = {Business and Human Rights Journal},
+  volume = {9},
+  number = {3},
+  pages = {346--360},
+  year = {2024},
+  doi = {10.1017/bhj.2024.26}
+}
+@article{ajunwa2021,
+  author = {Ajunwa, Ifeoma},
+  title = {An Auditing Imperative for Automated Hiring},
+  journal = {Harvard Journal of Law \& Technology},
+  volume = {34},
+  number = {2},
+  pages = {621--672},
+  year = {2021}
+}
+@article{he2009,
+  author = {He, Haibo and Garcia, Edwardo A.},
+  title = {Learning from Imbalanced Data},
+  journal = {IEEE Transactions on Knowledge and Data Engineering},
+  volume = {21},
+  number = {9},
+  pages = {1263--1284},
+  year = {2009},
+  doi = {10.1109/TKDE.2008.239}
+}
+@article{razali2023,
+  author = {Razali, Mohd Noh and Ibrahim, Norhusna and Hanapi, Ruhaila and Zamri, Nurul Maliza and Manaf, Suraya Abu},
+  title = {Exploring Employee Working Productivity: Initial Insights from Machine Learning Predictive Analytics and Visualization},
+  journal = {Journal of Computing Research and Innovation},
+  volume = {8},
+  number = {2},
+  pages = {1--10},
+  year = {2023}
+}
+@article{obiedat2022,
+  author = {Obiedat, Ruba and Toubasi, Sara Amjad},
+  title = {A Combined Approach for Predicting Employees' Productivity based on Ensemble Machine Learning Methods},
+  journal = {Informatica},
+  volume = {46},
+  number = {5},
+  pages = {49--58},
+  year = {2022},
+  doi = {10.31449/inf.v46i5.3839}
+}
+@article{podsakoff2003,
+  author = {Podsakoff, Philip M. and MacKenzie, Scott B. and Lee, Jeong-Yeon and Podsakoff, Nathan P.},
+  title = {Common Method Biases in Behavioral Research: A Critical Review of the Literature and Recommended Remedies},
+  journal = {Journal of Applied Psychology},
+  volume = {88},
+  number = {5},
+  pages = {879--903},
+  year = {2003},
+  doi = {10.1037/0021-9010.88.5.879}
+}
+\end{filecontents*}
+
+\title{Affect or Workplace Structure? A Class-Balanced Machine-Learning Benchmark for Self-Reported Productivity in Remote and Hybrid Work}
+\ifblindreview
+  \author{Author information removed for blind review}
+\else
+  \author{
+    Ruth Menjivar\textsuperscript{1} \and
+    Nima Molavi\textsuperscript{1} \and
+    Narges Nejad\textsuperscript{2}\\[0.5em]
+    \small
+    \textsuperscript{1}School of Cyber and Decision Sciences, California State University, San Bernardino, CA, USA\\
+    \textsuperscript{2}Department of Management and Marketing, Angelo State University, San Angelo, TX, USA
+  }
+\fi
+\date{}
+
+% Blind-review replication mirror (anonymous.4open.science; no author-identifying GitHub URLs).
+\newcommand{\AnonRepoURL}{https://anonymous.4open.science/r/nsw-remote-productivity-benchmark-2021}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Return-to-office and hybrid-work policies are often shaped under incomplete employee-level evidence. Using the public NSW Remote Working Survey 2021 wave ($N = 1{,}512$), this study applies supervised multiclass classification to examine associations between workplace factors and self-reported productivity when working remotely relative to onsite work. Predictors include work-structure, job-context, organizational-support, autonomy, collaboration, and well-being variables. The outcome was operationalized as three classes (same productivity, less productive, and more productive), with 63.9\% of respondents in the ``more productive'' category.
+
+Five classifiers (Support Vector Machine (SVM), Random Forest, Gradient Boosting, $k$-Nearest Neighbors (KNN), and Multi-Layer Perceptron (MLP)) were trained on a 70/30 stratified split and evaluated with hold-out testing and 5-fold cross-validation under substantial class imbalance. Predictive separability was limited. Hold-out accuracy reached 64.3\% with KNN, only 0.4 percentage points above the naive majority-class baseline, while balanced accuracy and macro F1 remained low for minority classes. When imbalance-aware metrics were prioritized, Random Forest, Gradient Boosting, and SVM formed a top-performing cluster that was statistically indistinguishable (hold-out balanced accuracy 0.49--0.52; overlapping confidence intervals), and even the best of these did not classify minority classes reliably enough for individual-level use. Accuracy-leading models (Gradient Boosting, highest cross-validated accuracy 0.670; KNN, highest hold-out accuracy 64.3\%) ranked low on class-balanced metrics, illustrating why accuracy-focused selection diverges from class-balanced performance under imbalance.
+
+The contribution is evaluative and methodological rather than algorithmic. The study provides a reproducible open-data benchmark and a class-balanced reporting standard for HR survey classification, and documents how headline accuracy can mask weak minority-class performance. Its central substantive finding is a measurement one: a single affective item (whether respondents feel better working remotely) carries a large share of the separable signal, and removing three well-being items lowers balanced accuracy across every classifier. Because predictors and outcome are self-reported on the same instrument, this pattern is consistent with construct overlap and possible common-method variance rather than independent prediction from workplace structure, and it suggests that self-reported remote-work productivity is closely tied to affective perceptions rather than serving as a clean proxy for output. These findings should not be used for individual employee evaluation, automated classification, return-to-office enforcement, or punitive HR monitoring.
+
+\medskip
+\noindent\textit{Keywords.} self-reported productivity; perceived productivity; common-method variance; machine learning; remote work; hybrid work; class imbalance; predictive analytics; NSW Remote Working Survey
+\end{abstract}
+
+\section{Introduction}
+
+Remote and hybrid work have become established features of contemporary organizations, yet their productivity implications remain contested. Before 2020, fewer than 5\% of paid workdays in the United States were performed remotely \cite{barrero2021}. The COVID-19 pandemic accelerated remote-work adoption across industries, and flexible work arrangements have persisted in many sectors \cite{bloom2024}. However, evidence on productivity remains mixed. Some experimental studies report productivity gains from working from home \cite{bloom2015}, whereas other studies document productivity declines associated with coordination costs, reduced interaction, and communication frictions \cite{gibbs2021}. These mixed findings continue to shape management debates about hybrid-work design, employee monitoring, and return-to-office policies \cite{pabilonia2024,barrero2023}.
+
+A central challenge in this debate is that productivity is often difficult to observe directly, especially in knowledge-work, hybrid, and survey-based settings. Employee perceptions of productivity are not equivalent to objective performance measures, but they remain important because they capture workers' experienced fit, perceived effectiveness, organizational support, and day-to-day work conditions. For HR analytics and workplace-policy design, these perceptions can provide useful aggregate insight, but they also require careful interpretation. In particular, survey-based productivity outcomes may reflect affect, task fit, satisfaction, or recall bias rather than verified output. Therefore, before employee-perception data are used to support managerial conclusions, it is important to evaluate whether such data contain enough separable signal to distinguish among different perceived-productivity outcomes.
+
+Although remote-work productivity has been widely studied, less is known about whether public employee-perception survey data can support reliable multiclass classification of self-reported productivity. Existing studies often focus on average effects, descriptive patterns, or aggregate comparisons between remote and onsite work. Fewer studies provide transparent and reproducible classification benchmarks that show how standard machine-learning models behave when applied to imbalanced employee-perception survey data. This gap is important because headline accuracy can be misleading when one outcome class dominates. In such settings, a model may appear accurate overall while performing poorly for smaller but managerially meaningful groups, such as employees who report the same or lower productivity when working remotely.
+
+This study addresses that applied gap using the 2021 wave of the NSW Remote Working Survey, a public dataset from New South Wales (NSW), Australia. The objective is to examine whether work-structure, job-context, organizational-support, autonomy, collaboration, and well-being variables are associated with self-reported productivity classes in remote and hybrid work. Respondents are classified into three groups: same productivity, less productive, and more productive when working remotely relative to onsite work. Five standard machine-learning classifiers are then compared under substantial class imbalance: Support Vector Machine, Random Forest, Gradient Boosting, k-Nearest Neighbors, and Multi-Layer Perceptron. The analysis examines whether workplace and employee-context variables are associated with perceived-productivity classes, which models provide the most stable and class-balanced performance, how headline accuracy diverges from imbalance-aware metrics, and what evaluation standards should guide interpretation of employee-perception surveys in HR analytics practice.
+
+The study makes four applied contributions centered on a class-balanced evaluation standard for imbalanced HR survey classification rather than algorithmic novelty. First, it provides a reproducible open-data benchmark for multiclass self-reported remote-work productivity, including preprocessing decisions, class distributions, and imbalance-aware evaluation metrics that prior proprietary ML productivity studies rarely report in full \citep{razali2023,obiedat2022}. Second, it demonstrates empirically that headline accuracy can mask weak minority-class performance, and quantifies the uncertainty in model rankings so that differences within sampling noise are not over-interpreted, with direct implications for how HR analytics results should be evaluated and communicated. Third, and most consequential substantively, it shows that the apparent predictive signal is carried disproportionately by affective self-report items: a single item (whether respondents feel better working remotely) dominates permutation importance, and removing three well-being items lowers balanced accuracy across all five classifiers. Because predictors and outcome are reported by the same respondent on the same instrument, this pattern is consistent with construct overlap and possible common-method variance \citep{podsakoff2003,donaldson2002} rather than independent prediction from workplace structure, suggesting that self-reported remote-work productivity is closely tied to affective perceptions rather than serving as a clean measure of output. Fourth, the evaluation protocol prioritizes macro F1 and balanced accuracy over headline accuracy, while still reporting accuracy against the majority-class baseline to document how the two criteria diverge.
+
+These contributions are evaluative and methodological rather than algorithmic. The study does not propose a new classifier or offer a validated tool for individual employee classification. Instead, it evaluates whether public employee-perception survey data contain enough separable signal to support multiclass productivity classification under realistic imbalance conditions. The scope is limited to associative patterns in cross-sectional self-report data, and the findings should be interpreted as evidence about survey-based classification performance rather than causal effects or objective employee productivity.
+
+\section{Literature Review}
+
+\subsection{Remote and Hybrid Work Productivity}
+
+Research on remote and hybrid work productivity remains active, mixed, and context dependent. Industry-level analyses link the rise of remote work to total factor productivity growth in some U.S. sectors \cite{pabilonia2024}, while global survey evidence shows substantial heterogeneity in remote-work prevalence, worker preferences, and organizational arrangements across countries \cite{aksoy2022}. Barrero, Bloom, and Davis \cite{barrero2023} document the post-pandemic evolution of work-from-home arrangements and emphasize that fully remote and hybrid models may differ in their associations with reported productivity. Similarly, Bartik et al.\ \cite{bartik2025} show that employer and worker perceptions of remote-work productivity have changed over time and vary across firms. Meta-analytic evidence further suggests that telecommuting can improve role perceptions and performance in some contexts, while also increasing isolation or work--family conflict in others \cite{gajendran2007}. Taken together, this literature suggests that remote work is neither uniformly beneficial nor uniformly harmful; its effects depend on task characteristics, collaboration requirements, managerial support, and organizational context.
+
+A further distinction concerns the type of productivity being measured. Much of the existing evidence relies on experimental designs, administrative data, firm-level observations, or aggregate trends. Employee self-reports capture a related but different construct: \emph{perceived} productivity relative to onsite work. Such perceptions may reflect motivation, task fit, autonomy, support, well-being, and work conditions, but they are not equivalent to output measured directly by the organization \cite{donaldson2002}. For applied HR analytics, this distinction is important. Survey-based productivity measures can provide useful insight into employee experience and perceived effectiveness, but predictive models built on such data should be interpreted as models of perceived productivity rather than objective performance.
+
+\subsection{HR Analytics and Machine-Learning Approaches to Employee Outcomes}
+
+HR analytics has expanded rapidly as organizations seek to use data to inform workforce planning, employee support, and managerial decision-making. However, peer-reviewed evidence on HR analytics definitions, processes, and outcomes remains uneven \cite{marler2017}. Predictive analytics in HR increasingly uses machine-learning methods to forecast employee outcomes such as turnover, engagement, absenteeism, and performance risk. Applications to remote-work productivity, however, remain less developed than retention and attrition modeling. This gap matters because remote and hybrid work decisions are often made under uncertainty, with organizations attempting to infer productivity implications from incomplete or indirect evidence.
+
+Prior machine-learning studies on employee productivity provide useful starting points but also reveal important limitations for cumulative research. Many studies rely on proprietary organizational data, small samples, or context-specific measures, and they often emphasize headline accuracy without reporting full diagnostics for class imbalance \citep{razali2023,obiedat2022}. These choices limit external reproducibility, make cross-study comparison difficult, and may overstate practical usefulness when minority outcome classes are poorly identified. At the same time, scholars caution that the promise of AI in HR often exceeds what current data, governance structures, and organizational safeguards can support, particularly with respect to fairness, transparency, employee reactions, and responsible use of algorithmic decision tools \cite{tambe2019}.
+
+Public survey benchmarks can partially address these limitations by making the full analytic process inspectable and reproducible. When preprocessing decisions, class distributions, evaluation metrics, and model behavior are reported transparently, researchers and practitioners can better assess whether employee-outcome classifiers contain enough signal to support meaningful interpretation. This transparency is especially important when headline accuracy may obscure weak performance for smaller but managerially relevant groups. In the context of remote and hybrid work, public benchmarks can therefore help distinguish between models that appear accurate overall and models that provide genuinely class-balanced evidence.
+
+\subsection{Class Imbalance, Measurement Limits, and Ethical Boundaries}
+
+Class imbalance is a central challenge in applied machine learning, including HR survey classification. When one outcome category dominates, overall accuracy can be inflated because a model may perform well simply by predicting the majority class \cite{he2009}. In such settings, a classifier may appear successful on headline accuracy while failing to identify smaller but substantively important groups. Reporting balanced accuracy, macro-averaged precision, macro recall, macro F1, per-class recall, and confusion matrices alongside accuracy provides a more complete picture of model behavior and supports more conservative interpretation in applied analytics settings.
+
+Measurement limitations further complicate the interpretation of employee-survey classifiers. Self-report outcomes can reflect social desirability, reference-group effects, recall bias, affective state, and other sources of response bias that weaken their use as proxies for objective performance \cite{donaldson2002}. A particularly acute problem arises when the outcome and the predictors are collected from the same respondent, on the same instrument, at the same time: shared affect, mood, and consistency motives can inflate observed associations independently of any true relationship, a phenomenon known as common-method variance \citep{podsakoff2003}. These concerns are especially relevant when the target variable is perceived productivity, because employees' ratings of productivity may partly overlap with satisfaction, well-being, autonomy, or perceived organizational support measured on the same survey. As a result, strong predictive performance, if observed, would not necessarily imply that a model is identifying objective productivity differences. It may instead indicate that conceptually related, affect-laden survey items cluster together. Conversely, when affect items dominate prediction and structural items contribute little, one parsimonious reading is that the classifier has recovered a single underlying attitude rather than a workplace-structure signal, though distinguishing this from a genuine relationship requires dedicated common-method diagnostics. Recommended diagnostics for this condition include reporting the bivariate association between the strongest affective predictor and the outcome, single-factor (Harman) tests, and marker-variable or ablation analyses \citep{podsakoff2003}.
+
+Ethical and governance concerns also limit how HR prediction models should be interpreted. Algorithmic HR systems raise risks related to privacy, discrimination, transparency, accountability, and personal integrity when predictive outputs inform employment decisions \cite{leichtdeobald2019,ajunwa2021,capasso2024,bujold2023}. These risks are especially important when models are trained on perception-based survey data and used in contexts involving employee evaluation, monitoring, or return-to-office decisions. Together, the methodological problem of class imbalance, the measurement limits of self-report outcomes, and the ethical risks of algorithmic HR decision-making motivate a cautious, transparency-focused approach.
+
+In this study, multiclass classification is therefore used for an evaluative purpose rather than as a basis for deployment. The goal is to test whether commonly collected employee-survey variables contain separable patterns across substantively different perceived-productivity groups and to evaluate how standard classifiers behave under realistic imbalance. The present study responds with an applied, reproducible benchmark that makes preprocessing, metrics, and model behavior auditable on public survey data. In doing so, it prioritizes evaluation rigor, interpretability, and ethical boundaries over algorithmic novelty or individual-level prediction.
+
+\section{Methodology}
+
+\subsection{Research Design and Data Source}
+
+This study uses a quantitative predictive design based on cross-sectional employee survey data. The outcome is a three-class measure of self-reported productivity, and the predictors capture job context, work structure, time use, organizational support, autonomy, collaboration, and well-being. Five supervised machine-learning classifiers---Support Vector Machine with an RBF kernel, Random Forest, Gradient Boosting, k-Nearest Neighbors (KNN), and Multi-Layer Perceptron (MLP)---were trained and compared using a 70/30 stratified train--test split and 5-fold stratified cross-validation.
+
+Because the outcome distribution is substantially imbalanced, with 63.9\% of respondents reporting higher perceived productivity, overall accuracy can be misleading \cite{he2009}. The evaluation therefore emphasizes balanced accuracy, macro-averaged precision, macro recall, macro F1, and confusion matrices alongside accuracy. All reported associations are interpreted as non-causal patterns in self-reported perceptions, not as effects of remote work on objective employee performance.
+
+The data come from the NSW Remote Working Survey, a public dataset released by the NSW Government and available through Data.NSW \cite{datansw2021,nswipc2021}. This analysis uses the 2021 wave only, which reflects a more stabilized post-pandemic remote- and hybrid-work context. The released 2021 CSV contains 1,512 respondent records. Productivity responses were complete for all 1,512 respondents; no observations were missing on the outcome variable, and no responses failed the parsing rules described below. The analytic sample therefore equals the released sample ($N = 1{,}512$). Because the study uses de-identified, publicly released secondary data, the analysis did not involve direct interaction with human participants.
+
+\subsection{Variables and Measurement}
+
+The dependent variable is based on the NSW Remote Working Survey item asking respondents to compare their hourly productivity when working remotely with their productivity at their employer's workplace. The exported survey column states, abridged for readability: ``This question is about your productivity [\ldots] Please compare your productivity when you work remotely to when you work at your employer's workplace. Roughly how productive are you, each hour, when you work remotely?'' Respondents selected one of eleven fixed response labels rather than entering free text. These labels indicate either that remote-work productivity was ``about same'' or that it differed by 10\%, 20\%, 30\%, 40\%, or 50\% in the ``less productive'' or ``more productive'' direction, with the two extreme options marked ``(or worse)'' and ``(or more).''
+
+Each response label was converted to a signed comparison score and then mapped to a three-class outcome for multiclass classification. Parsing followed deterministic string rules implemented in \texttt{parse\_productivity\_sentence()}. Labels containing ``about the same'' or ``about same'' received a score of 0. Otherwise, the first integer percentage from 10 to 50 was extracted and signed positive when the label contained ``more productive'' and negative when the label contained ``less productive.'' No unparseable cases occurred in the 2021 release. Because the survey response options range only from 10\% to 50\%, the resulting index ranges from $-0.50$ to $+0.50$ by construction and represents relative perceived productivity rather than an absolute output level. Negative, zero, and positive scores were mapped to less productive (class~1), same productivity (class~0), and more productive (class~2), respectively, following the analysis convention Same (0), Less (1), and More (2).
+
+This outcome captures \emph{perceived} productivity relative to onsite work \cite{donaldson2002}, not objective performance. Self-reports may reflect affect, recall bias, social desirability, individual reference points, and perceived fit with remote work rather than organizational measures of output. Accordingly, the results are interpreted as associations with perceived productivity classes, not as evidence of verified employee performance.
+
+\begin{table}[H]
+\centering
+\caption{Productivity survey response labels, parsing rules, and analytic-sample counts ($N = 1{,}512$)}
+\label{tab:prod_mapping}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.60\textwidth}ccc}
+\toprule
+Response label (2021 release) & Score & Class & $n$ \\
+\midrule
+My productivity is about same when I work remotely & 0.00 & Same (0) & 330 \\
+I'm 10\% less productive when working remotely & $-$0.10 & Less (1) & 71 \\
+I'm 10\% more productive when working remotely & $+$0.10 & More (2) & 111 \\
+I'm 20\% less productive when working remotely & $-$0.20 & Less (1) & 74 \\
+I'm 20\% more productive when working remotely & $+$0.20 & More (2) & 229 \\
+I'm 30\% less productive when working remotely & $-$0.30 & Less (1) & 38 \\
+I'm 30\% more productive when working remotely & $+$0.30 & More (2) & 237 \\
+I'm 40\% less productive when working remotely & $-$0.40 & Less (1) & 10 \\
+I'm 40\% more productive when working remotely & $+$0.40 & More (2) & 111 \\
+I'm 50\% less productive when working remotely (or worse) & $-$0.50 & Less (1) & 23 \\
+I'm 50\% more productive when working remotely (or more) & $+$0.50 & More (2) & 278 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Class distribution ($N = 1{,}512$; Same = 0, Less = 1, More = 2)}
+\label{tab:classdist}
+\begin{tabular}{clrr}
+\toprule
+Class & Label & $n$ & \% \\
+\midrule
+0 & Same productivity & 330 & 21.8 \\
+1 & Less productive & 216 & 14.3 \\
+2 & More productive & 966 & 63.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The independent variables were selected to represent workplace and employee-context factors plausibly associated with perceived productivity in remote and hybrid work. The survey includes open-text industry and occupation labels, which were recoded into three remote-feasibility groupings because many raw categories were sparse at the respondent level. The recoding used a shared case-insensitive substring procedure, summarized in Table~\ref{tab:recoding_scheme}, with the full label-level mapping provided in Appendix~\ref{app:recoding}. Table~\ref{tab:predictors} groups all sixteen predictors by construct. Cleaned variable names reflect the exported analysis dataset, and ordinal agreement items with the \texttt{\_5pt} suffix are coded on five-point scales unless otherwise noted.
+
+\begin{table}[H]
+\centering
+\caption{Independent variables by construct group}
+\label{tab:predictors}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{0.26\textwidth}p{0.52\textwidth}l@{}}
+\toprule
+Construct group & Variable & Type \\
+\midrule
+Job context & \texttt{Industry\_3cat} & Categorical \\
+& \texttt{Occupation\_3cat} & \\
+\addlinespace[0.25em]
+Work structure & \texttt{Remote\_Pct\_Last\_Year} & Numeric \\
+& \texttt{Remote\_Pct\_This\_Year} & \\
+& \texttt{Preferred\_Remote\_Pct\_Last\_Year} & \\
+\addlinespace[0.25em]
+Time use & \texttt{Hours\_Working\_Remote} & Numeric \\
+& \texttt{Hours\_Working\_Onsite} & \\
+\addlinespace[0.25em]
+Organizational support & \texttt{Policy\_Fit\_5pt} & Ordinal \\
+& \texttt{Org\_Preparedness\_5pt} & \\
+& \texttt{Org\_Encouraged\_Remote\_5pt} & \\
+\addlinespace[0.25em]
+Autonomy \& collaboration & \texttt{Autonomy\_Amount\_Remote\_5pt} & Ordinal \\
+& \texttt{Autonomy\_Days\_Remote\_5pt} & \\
+& \texttt{Collaboration\_Remote\_5pt} & \\
+\addlinespace[0.25em]
+Well-being & \texttt{Feel\_Better\_Remote\_5pt} & Ordinal \\
+& \texttt{Feel\_Better\_InPerson\_5pt} & \\
+& \texttt{Breaks\_Remote\_5pt} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Preprocessing, Model Training, and Evaluation}
+
+Data preparation involved mapping the public CSV to cleaned analysis columns, constructing the productivity target, recoding five-point agreement items to integer values from 1 to 5, reducing industry and occupation labels to three remote-feasibility categories, and imputing missing numeric values by the median within model pipelines. Embedding preprocessing within the pipelines reduced leakage because imputation and scaling statistics were estimated only from the relevant training folds during cross-validation.
+
+Industry and occupation labels were recoded independently using the same case-insensitive substring rule. Matches were evaluated in priority order so that lower remote-feasibility assignments took precedence over higher-feasibility assignments, while unmatched labels defaulted to the moderate category. This procedure is a pragmatic sparsity-reduction step rather than a formal industry taxonomy. Because industry and occupation are included only as coarse contextual controls, not focal predictors, the recoding is intended to improve model stability rather than estimate sector-specific effects.
+
+For industry, labels containing \emph{construction}, \emph{manufacturing}, or \emph{retail} were coded as lower remote-feasibility. In the analytic sample, this captured Construction, Manufacturing, and Retail Trade exclusively ($n = 224$; 14.8\%). For occupation, selected labels containing \emph{hospitality}, \emph{construction}, or \emph{retail} were assigned to the same lower-feasibility category ($n = 72$; 4.8\%; Appendix Table~\ref{tab:app_occupation}). Related sectors such as Accommodation and Food and Health Care and Social Assistance were coded as moderate/default because they do not contain the specific substrings targeted by the rule. Higher remote-feasibility labels were identified using engineering, ICT, telecommunications, science, and technology keywords. In this sample, these keywords matched only occupation labels ($n = 114$; 7.5\%); no industry label matched this category, for example because ``Financial and Insurance'' does not contain the substring \emph{finance}. The empty higher-feasibility industry cell is an artifact of this deliberately simple substring rule rather than a substantive finding, and the rule also produces some inconsistencies (e.g., ICT \emph{Professionals} fall in the default group while ICT \emph{Technicians} are flagged high-feasibility). All remaining non-missing labels were coded as moderate/default. We retain these two variables as coarse contextual controls, but note that they contribute negligibly to prediction (permutation importance for \texttt{Industry\_3cat} is 0.005; Table~\ref{tab:permimp}) and function mainly as low-contribution contextual controls; omitting them would have minimal effect, and a more principled occupational remote-feasibility coding (e.g., a task-based teleworkability index) is preferable in future work. The complete raw-label mapping appears in Appendix~\ref{app:recoding}.
+
+\begin{table}[H]
+\centering
+\caption{Industry and occupation recoding scheme and analytic-sample distribution ($N = 1{,}512$)}
+\label{tab:recoding_scheme}
+\small
+\begin{tabular}{clrr}
+\toprule
+Code & Category & Industry $n$ (\%) & Occupation $n$ (\%) \\
+\midrule
+0 & Lower remote-feasibility & 224 (14.8) & 72 (4.8) \\
+1 & Moderate/default & 1{,}288 (85.2) & 1{,}326 (87.7) \\
+2 & Higher remote-feasibility & 0 (0.0) & 114 (7.5) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Models were trained on a 70/30 stratified split, yielding 1,058 training observations and 454 hold-out observations, with \texttt{random\_state = 42}. Class reweighting was applied where the estimator supports it: \texttt{class\_weight = "balanced"} is available for the Support Vector Machine and Random Forest, but the scikit-learn implementations of Gradient Boosting, $k$-Nearest Neighbors, and Multi-Layer Perceptron do not expose a class-weight parameter and were therefore trained without reweighting. This asymmetry is consequential for interpretation: the comparison is not fully like-for-like, and the tendency of KNN in particular to default toward the majority class partly reflects the absence of any imbalance correction rather than an intrinsic property of the algorithm. We retain all five models to characterize the behavior of commonly used off-the-shelf classifiers, but we flag this confound explicitly and revisit it in the Limitations, where resampling-based alternatives that equalize balancing across all estimators are identified as a needed extension.
+
+The models used standard baseline scikit-learn configurations without extensive hyperparameter tuning. This choice supports reproducibility, limits researcher degrees of freedom, and reduces the risk of overfitting a modest-sized, imbalanced survey dataset. It also bounds the interpretation of the results: the findings below describe how \emph{untuned, off-the-shelf} classifiers behave on these data, and should not be read as an upper bound on achievable separability. Tuned models, resampling, threshold calibration, or cost-sensitive learning could raise minority-class performance, and the conclusion that separable signal is modest is therefore a statement about default-classifier behavior on this survey rather than a claim that no configuration could do better. The objective is benchmark comparison and transparent reporting rather than maximizing leaderboard-style predictive performance.
+
+Uncertainty in the hold-out metrics was quantified analytically. Because the stratified test set fixes the per-class denominators (Same $=99$, Less $=65$, More $=290$), each per-class recall is a binomial proportion, and approximate 95\% confidence intervals for balanced accuracy (the unweighted mean of the three recalls) were obtained by propagating the three Wald variances through that mean. A conservative bound (all recalls at $0.5$) gives a maximum half-width of $\pm0.056$, so any two models whose balanced accuracy differs by less than roughly $0.08$ are not statistically distinguishable on the hold-out set. These analytic intervals are reproducible directly from the confusion matrices; bootstrap intervals from the saved predictions are recommended for the camera-ready version and are expected to give similar conclusions.
+
+Model evaluation prioritized class-balanced criteria. Balanced accuracy, macro precision, macro recall, and macro F1 were treated as the primary metrics, while accuracy and weighted F1 were reported as supplementary metrics alongside the 63.9\% majority-class baseline. Confusion matrices were reported for the reference model, Random Forest, and for the two accuracy-leading models, KNN and Gradient Boosting. Because headline accuracy is unreliable under substantial imbalance \cite{he2009}, model comparison focused primarily on hold-out macro F1 and balanced accuracy, with 5-fold cross-validated versions of those metrics used to assess stability. Accuracy against the majority-class baseline was reported to document the divergence between headline and class-balanced performance.
+
+Under this protocol, Random Forest is used as the primary model for balanced hold-out interpretation because it ranks highest on macro F1 and balanced accuracy in both cross-validation and hold-out testing (cross-validated mean macro F1 $=0.527$; hold-out macro F1 $=0.523$). We emphasize, however, that Random Forest, Gradient Boosting, and SVM form a top-performing cluster whose balanced-accuracy differences fall within the uncertainty bounds described above; ``best'' here means ``first within a statistically indistinguishable group,'' not decisively superior. Gradient Boosting and KNN are retained in the comparison because they achieve the highest cross-validated accuracy (0.670) and hold-out accuracy (64.3\%), respectively, illustrating the accuracy--balance trade-off that motivates the use of imbalance-aware metrics.
+
+Two supplementary analyses examine the source and stability of the signal, and together probe whether the apparent signal reflects independent workplace structure or overlap with affect. First, hold-out permutation importance was calculated for Random Forest using balanced accuracy as the scoring metric with 10 repeats, to identify which items the classifier relies on. Second, all five classifiers were re-estimated after removing the three well-being/affective predictors (\texttt{Feel\_Better\_Remote\_5pt}, \texttt{Feel\_Better\_InPerson\_5pt}, and \texttt{Breaks\_Remote\_5pt}). If the apparent predictive signal reflects independent workplace structure, removing three of sixteen items should degrade performance only modestly; if instead it reflects overlap with affect \citep{podsakoff2003}, removal should reduce balanced accuracy more sharply. These analyses bear on construct overlap but are not formal common-method diagnostics. A direct test of the common-method-variance interpretation would require item-level analyses, such as the bivariate or ordinal association between the dominant affective item and the outcome, a single-factor (Harman) test, or a marker-variable or common-latent-factor model. These were not estimated here and are identified as confirmatory next steps; the interpretive claims below are correspondingly hedged.
+
+\section{Results}
+
+\subsection{Hold-Out Test Performance}
+
+The outcome distribution confirms the substantial imbalance in the data. Most respondents ($n = 966$; 63.9\%) reported higher perceived productivity when working remotely, compared with 330 respondents (21.8\%) who reported about the same productivity and 216 respondents (14.3\%) who reported lower productivity. The parsed numeric productivity score had a mean of 0.17 (SD = 0.24), a median of 0.20, and a range from $-0.50$ to 0.50. This distribution indicates that overall accuracy alone is not sufficient for evaluating model performance, because a classifier can appear accurate by primarily predicting the majority class.
+
+The naive majority-class baseline, which always predicts the ``more productive'' class, achieves 63.9\% accuracy but only 33.3\% balanced accuracy in this three-class setting. Table~\ref{tab:holdout} reports hold-out performance for the five classifiers. KNN achieves the highest hold-out accuracy (64.3\%), but this is only 0.4 percentage points above the majority-class baseline. It also has the lowest balanced accuracy (0.395) and macro F1 (0.389) among the five models, indicating weak class-balanced performance. In particular, KNN rarely identifies the same-productivity or lower-productivity classes, with recall of 0.09 for the same-productivity class and 0.15 for the lower-productivity class. On the imbalance-aware metrics, Random Forest, Gradient Boosting, and SVM form a top-performing cluster (balanced accuracy 0.520, 0.502, and 0.494). These differences are within sampling error: the approximate 95\% confidence interval for Random Forest's balanced accuracy is [0.466, 0.574] and for Gradient Boosting [0.447, 0.556], and the conservative bound established in Section~3.3 implies that balanced-accuracy gaps below roughly 0.08 are not statistically distinguishable on a test set of this size. Random Forest is therefore used as the primary model for class-balanced interpretation because it ranks first in both cross-validation and hold-out testing, but it should be read as the leading member of a statistically indistinguishable cluster rather than as a decisively superior model. By contrast, KNN's balanced accuracy ([0.359, 0.431]) lies clearly below this cluster.
+
+\begin{table}[H]
+\centering
+\caption{Hold-out test performance (five classifiers). Approximate 95\% confidence intervals for balanced accuracy are reported in the text; differences below $\approx 0.08$ are not statistically distinguishable at this test-set size.}
+\label{tab:holdout}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Acc. & Bal. Acc. & Mac. Prec. & Mac. Rec. & Mac. F1 & Wtd. F1 \\
+\midrule
+KNN & 0.643 & 0.395 & 0.523 & 0.395 & 0.389 & 0.565 \\
+Random Forest & 0.630 & 0.520 & 0.526 & 0.520 & 0.523 & 0.631 \\
+MLP & 0.582 & 0.445 & 0.455 & 0.445 & 0.449 & 0.573 \\
+Gradient Boosting & 0.575 & 0.502 & 0.485 & 0.502 & 0.486 & 0.594 \\
+SVM (RBF) & 0.553 & 0.494 & 0.479 & 0.494 & 0.477 & 0.574 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To examine class-specific prediction behavior, Tables~\ref{tab:cm_rf}--\ref{tab:cm_gb} report confusion matrices for Random Forest, KNN, and Gradient Boosting. These three models were selected for detailed inspection because Random Forest is the reference model under imbalance-aware criteria, KNN achieved the highest hold-out accuracy, and Gradient Boosting achieved the highest cross-validated accuracy. All matrices use the same class order: Same (0), Less (1), and More (2).
+
+\begin{table}[H]
+\centering
+\caption{Confusion matrix, Random Forest (hold-out test; Same/Less/More)}
+\label{tab:cm_rf}
+\begin{tabular}{lrrr}
+\toprule
+Actual \textbackslash{} Predicted & Same (0) & Less (1) & More (2) \\
+\midrule
+Same (0) & 36 & 15 & 48 \\
+Less (1) & 19 & 28 & 18 \\
+More (2) & 51 & 17 & 222 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Confusion matrix, KNN (hold-out test; Same/Less/More)}
+\label{tab:cm_knn}
+\begin{tabular}{lrrr}
+\toprule
+Actual \textbackslash{} Predicted & Same (0) & Less (1) & More (2) \\
+\midrule
+Same (0) & 9 & 3 & 87 \\
+Less (1) & 7 & 10 & 48 \\
+More (2) & 13 & 4 & 273 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Confusion matrix, Gradient Boosting (hold-out test; Same/Less/More)}
+\label{tab:cm_gb}
+\begin{tabular}{lrrr}
+\toprule
+Actual \textbackslash{} Predicted & Same (0) & Less (1) & More (2) \\
+\midrule
+Same (0) & 46 & 22 & 31 \\
+Less (1) & 23 & 25 & 17 \\
+More (2) & 71 & 29 & 190 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The confusion matrices reinforce the accuracy--balance trade-off. KNN achieves the highest headline accuracy largely by predicting the majority class, but its minority-class recall remains weak (0.09 for same productivity and 0.15 for lower productivity). Random Forest provides more balanced, although still modest, class-specific recall (0.36 for same productivity, 0.43 for lower productivity, and 0.77 for higher productivity). Gradient Boosting falls between these patterns, with recall of 0.46 for same productivity, 0.38 for lower productivity, and 0.66 for higher productivity. These results show that none of the models identifies the minority classes reliably enough for individual-level use, but Random Forest offers the most balanced reference point for interpreting model behavior.
+
+\subsection{Cross-Validation Results}
+
+\begin{table}[H]
+\centering
+\caption{5-fold stratified cross-validation (ranked by mean macro F1; primary selection metric)}
+\label{tab:cv}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rlrrrrrr}
+\toprule
+Rank & Model & \multicolumn{2}{c}{Macro F1} & \multicolumn{2}{c}{Bal.\ Acc.} & \multicolumn{2}{c}{Accuracy} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+&  & Mean & SD & Mean & SD & Mean & SD \\
+\midrule
+1 & Random Forest & 0.527 & 0.029 & 0.533 & 0.031 & 0.628 & 0.021 \\
+2 & Gradient Boosting & 0.502 & 0.021 & 0.486 & 0.022 & 0.670 & 0.013 \\
+3 & SVM (RBF) & 0.491 & 0.025 & 0.515 & 0.030 & 0.564 & 0.018 \\
+4 & MLP & 0.469 & 0.032 & 0.462 & 0.033 & 0.609 & 0.023 \\
+5 & KNN & 0.436 & 0.036 & 0.430 & 0.025 & 0.664 & 0.015 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cv} reports 5-fold stratified cross-validation results ranked by the primary selection metric, mean macro F1. The cross-validation results are consistent with the hold-out findings. Random Forest ranks first on mean macro F1 (0.527) and mean balanced accuracy (0.533), while also producing the strongest hold-out balance metrics in Table~\ref{tab:holdout}. As on the hold-out set, however, the top models are statistically close: the cross-validated macro-F1 standard deviations (Random Forest $0.527 \pm 0.029$, Gradient Boosting $0.502 \pm 0.021$, SVM $0.491 \pm 0.025$) yield overlapping intervals, so Random Forest is best understood as the most stable member of a leading cluster rather than as a uniquely superior model. This consistency nonetheless supports its use as the primary model for subsequent interpretation.
+
+In contrast, Gradient Boosting and KNN rank higher on cross-validated accuracy but lower on macro F1 and balanced accuracy. Gradient Boosting achieves the highest cross-validated accuracy (0.670), and KNN also performs well on accuracy (0.664), but both models show weaker class-balanced performance than Random Forest. This divergence illustrates the central benchmark finding: under substantial class imbalance, accuracy-focused model selection can favor models that perform poorly for smaller but substantively important classes. KNN is particularly unsuitable as an interpretive model because its high accuracy is accompanied by very low recall for the same-productivity and lower-productivity classes.
+
+\subsection{Robustness Checks}
+
+Two robustness checks were conducted to examine the stability and interpretation of the benchmark findings. The first assessed hold-out permutation importance for Random Forest, using balanced accuracy as the scoring metric with 10 repeats. The second re-estimated all five classifiers after removing the three well-being/affective predictors (\texttt{Feel\_Better\_Remote\_5pt}, \texttt{Feel\_Better\_InPerson\_5pt}, and \texttt{Breaks\_Remote\_5pt}) to evaluate whether model performance depended on constructs that are conceptually close to self-reported productivity.
+
+Table~\ref{tab:permimp} reports the top 10 permutation importances for Random Forest. \texttt{Feel\_Better\_Remote\_5pt} shows by far the largest mean decrease in balanced accuracy when permuted (0.138), roughly nine times the next-largest value. The next predictors, \texttt{Collaboration\_Remote\_5pt} (0.015) and \texttt{Feel\_Better\_InPerson\_5pt} (0.014), and all work-structure, organizational-support, and autonomy variables, have comparatively negligible effects. In practical terms the classifier relies heavily on a single feature: one affective item (whether the respondent feels better working remotely) carries a large share of the recoverable signal, and the remaining fifteen predictors add comparatively little. Because that item and the productivity outcome are both self-reports of the respondent's experience of remote work, a plausible interpretation is construct overlap and possible common-method variance \citep{podsakoff2003,donaldson2002} rather than independent prediction from workplace structure, although the present analyses cannot establish this directly. This analysis is exploratory, and the permutation results should not be interpreted as causal evidence that well-being raises objective productivity.
+
+\begin{table}[H]
+\centering
+\caption{Top 10 permutation importances, Random Forest (hold-out; balanced accuracy scoring)}
+\label{tab:permimp}
+\small
+\begin{tabular}{rlrr}
+\toprule
+Rank & Predictor & Mean $\Delta$ & SD \\
+\midrule
+1 & \texttt{Feel\_Better\_Remote\_5pt} & 0.138 & 0.015 \\
+2 & \texttt{Collaboration\_Remote\_5pt} & 0.015 & 0.008 \\
+3 & \texttt{Feel\_Better\_InPerson\_5pt} & 0.014 & 0.010 \\
+4 & \texttt{Preferred\_Remote\_Pct\_Last\_Year} & 0.009 & 0.013 \\
+5 & \texttt{Hours\_Working\_Remote} & 0.008 & 0.009 \\
+6 & \texttt{Org\_Preparedness\_5pt} & 0.005 & 0.006 \\
+7 & \texttt{Industry\_3cat} & 0.005 & 0.004 \\
+8 & \texttt{Remote\_Pct\_Last\_Year} & 0.005 & 0.010 \\
+9 & \texttt{Org\_Encouraged\_Remote\_5pt} & 0.003 & 0.008 \\
+10 & \texttt{Breaks\_Remote\_5pt} & 0.003 & 0.014 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:nowb} reports the second robustness check, comparing the full 16-predictor specification with a reduced 13-predictor specification that excludes the three well-being/affective items. Performance is lower in the reduced specification across all classifiers, indicating that the apparent predictive signal is sensitive to the inclusion of these affective items.
+
+\begin{table}[H]
+\centering
+\caption{Robustness check, full model vs.\ model without well-being predictors (hold-out)}
+\label{tab:nowb}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Accuracy} & \multicolumn{2}{c}{Bal.\ Acc.} & \multicolumn{2}{c}{Macro F1} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Model & Full & No WB & Full & No WB & Full & No WB \\
+\midrule
+Random Forest & 0.630 & 0.586 & 0.520 & 0.445 & 0.523 & 0.444 \\
+Gradient Boosting & 0.575 & 0.480 & 0.502 & 0.448 & 0.486 & 0.418 \\
+SVM (RBF) & 0.553 & 0.487 & 0.494 & 0.436 & 0.477 & 0.415 \\
+MLP & 0.582 & 0.544 & 0.445 & 0.388 & 0.449 & 0.389 \\
+KNN & 0.643 & 0.628 & 0.395 & 0.348 & 0.389 & 0.304 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For Random Forest, the primary model under imbalance-aware criteria, removing well-being predictors reduces accuracy from 0.630 to 0.586 ($\Delta = -0.04$), balanced accuracy from 0.520 to 0.445 ($\Delta = -0.07$), and macro F1 from 0.523 to 0.444 ($\Delta = -0.08$). Minority-class recall also declines, from 0.36 to 0.27 for the same-productivity class and from 0.43 to 0.31 for the lower-productivity class. Similar declines appear across all five classifiers. Removing just three of sixteen items thus reduces a large share of the already-modest class-balanced signal, and the residual 13-predictor model performs only a little above the majority-class floor. Read together with the permutation results, this is the study's central substantive finding: the apparent ability to classify self-reported remote-work productivity rests largely on affective items that are conceptually proximal to the outcome and measured on the same instrument. This pattern is consistent with possible common-method variance \citep{podsakoff2003} and suggests that the models may be recovering an underlying affective disposition more than an independent workplace-structure signal, though formal common-method diagnostics would be needed to confirm this. Accordingly, the classifiers should be read as exploratory benchmarks of self-reported perceptions, not as tools for classifying individual employee productivity.
+
+\section{Discussion}
+
+This study contributes a reproducible, class-balanced evaluation standard for imbalanced HR survey classification using public employee-perception data, and uses it to surface a measurement problem that is easy to miss when only headline accuracy is reported. Its contribution is not a new classifier but an applied benchmark that tests whether commonly collected employee-survey variables contain enough separable signal to support multiclass classification of self-reported productivity under realistic class imbalance. The results show that this signal is modest and, more importantly, that a large share of it is concentrated in affective items. The five models detected some association patterns, particularly for the majority ``more productive'' class, but none classified the same-productivity or lower-productivity classes reliably enough for individual-level use. The gap between headline accuracy, which remained near 64\%, and weak minority-class recall demonstrates why accuracy alone is an inadequate reporting standard for imbalanced employee-outcome data, and the wide, overlapping confidence intervals among the leading models show that even the ranking of ``best'' classifiers is fragile at this sample size. Both points reinforce the need to audit survey-based classifiers before treating HR analytics outputs as decision-ready.
+
+The clearest substantive lesson concerns construct validity rather than algorithms. Permutation importance and the well-being ablation jointly show that a single affective item, and the well-being block more broadly, carry a large share of the recoverable signal, while work-structure, job-context, organizational-support, autonomy, and collaboration variables contribute little. Because the affective predictors and the productivity outcome are reported by the same respondent on the same instrument, a defensible interpretation is construct overlap and possible common-method variance \citep{podsakoff2003,donaldson2002}: the classifier may be recovering an underlying attitude toward remote work more than an independent measure of output. We frame this as a plausible reading rather than a demonstrated mechanism, because the study does not include formal common-method diagnostics. On that reading, the modest separability is less a failure of the models than evidence about the outcome itself. Self-reported remote-work productivity, as captured here, appears closely tied to affective perceptions, which is one reason it should not be treated as a proxy for objective performance. Organizations should be correspondingly cautious: employee-perception data can offer useful aggregate insight into experience and morale, but classifying or ranking individuals on a self-rated productivity item risks formalizing how people feel about remote work rather than how much they produce.
+
+The model comparisons reinforce the paper's central benchmark message: accuracy-focused selection can favor models that neglect minority classes. Random Forest serves as the primary model when imbalance-aware metrics are prioritized because it ranks first on macro F1 in both cross-validation (0.527) and hold-out testing (0.523), but it is the leading member of a statistically indistinguishable cluster (with Gradient Boosting and SVM) rather than a decisive winner, and ranking claims should be made with that uncertainty in view. By contrast, Gradient Boosting and KNN achieve higher accuracy, with Gradient Boosting reaching the highest cross-validated accuracy (0.670) and KNN the highest hold-out accuracy (64.3\%), while both show weaker class-balanced performance. This divergence illustrates why accuracy, although useful as a supplementary metric, should not be the primary criterion for evaluating imbalanced HR survey classifiers. The robustness analysis strengthens this interpretation: when well-being predictors are removed, balanced performance declines across models, confirming that model rankings and apparent predictive signal depend partly on which survey constructs are included.
+
+For HR analytics practice, the main implication is evaluative rather than operational \cite{tambe2019,leichtdeobald2019}. Perceived productivity surveys may support exploratory analysis, aggregate pattern recognition, and segment-level inquiry, but they should be complemented by qualitative evidence and objective performance indicators where available. The benchmark demonstrates a reporting template that organizations and researchers can use before drawing conclusions from employee survey classifiers: report confusion matrices, balanced accuracy, macro F1, and robustness checks, not accuracy alone. It also shows why construct validity matters. Affective and well-being items may dominate the apparent predictive signal in self-report outcomes, so feature selection should be reviewed carefully before any practical interpretation. Individual-level deployment would require external validation, stronger measurement, fairness assessment, and explicit safeguards. Together, these findings support more rigorous and responsible evaluation standards in HR analytics, not automated classification of individual employees or punitive personnel decisions \cite{bujold2023,ajunwa2021,capasso2024}.
+
+\subsection{Limitations}
+
+Several limitations qualify the interpretation of these findings. First, and most important, the outcome is self-reported and is measured on the same instrument as the predictors. The well-being ablation and permutation results indicate that affective items conceptually proximal to the outcome carry most of the recoverable signal, so the associations reported here are vulnerable to common-method variance \citep{podsakoff2003,donaldson2002} and likely overstate any genuine link between workplace structure and productivity. Confirming and bounding this would require item-level diagnostics (single-factor and marker-variable tests) and, ideally, a multi-source design that pairs self-reports with an independent performance measure; the present cross-sectional, single-instrument data cannot separate true association from shared-method inflation. Second, the comparison across classifiers is not fully like-for-like: only the Support Vector Machine and Random Forest accept \texttt{class\_weight = "balanced"}, whereas Gradient Boosting, KNN, and MLP were trained without reweighting, so part of the observed accuracy--balance trade-off (especially KNN's collapse toward the majority class) reflects estimator-specific support for reweighting rather than algorithm quality. A cleaner benchmark would equalize balancing across all estimators using resampling or sample weights; this is an important direction for future research. Third, the models rely on baseline scikit-learn configurations without hyperparameter tuning, threshold calibration, or cost-sensitive learning; these could raise minority-class performance and shift rankings, so the ``modest signal'' conclusion describes untuned off-the-shelf behavior rather than an achievable ceiling. Fourth, the class distribution is substantially imbalanced, which inflates headline accuracy and leaves minority classes hard to classify even where reweighting is applied. Finally, permutation importance is exploratory and does not identify causal mechanisms.
+
+The analysis is also bounded by data and measurement choices. The study uses a single cross-sectional survey from New South Wales in 2021, which limits generalizability to other regions, time periods, industries, and organizational contexts. The cross-sectional design also prevents causal inference. Important contextual factors, including home office quality, internet connectivity, caregiving responsibilities, job complexity, managerial style, and team leadership, were not observed. In addition, industry and occupation were recoded using keyword-based three-category rules that reduce sparsity but do not capture all semantically related sectors. Because no industry label received the higher remote-feasibility code, industry effects should be interpreted as a lower-feasibility versus moderate/default contrast rather than a complete three-level industry comparison. Finally, eleven ordered survey response labels were collapsed into three nominal classes for multiclass classification. This collapse may amplify the imbalance problem and discards the ordering information in the signed productivity index. Ordinal modeling may provide a useful complementary specification because it would retain ordering information in the signed productivity index; the auxiliary MAE/MSE results in Appendix~B gesture at this but are not a substitute for proper ordinal modeling. Re-running the analysis as ordinal regression, alongside a binary productive/not-productive contrast, is a clear next step and may yield different performance and ranking patterns. Alternative outcome specifications, richer features, linked objective performance indicators, and external validation in other regions and periods would all strengthen the evidence base.
+
+\section{Conclusion}
+
+This study applied machine-learning classification to the 2021 NSW Remote Working Survey ($N = 1{,}512$) to benchmark multiclass prediction of self-reported productivity under class imbalance. The results show modest multiclass separability. Minority classes were classified poorly, hold-out accuracy barely exceeded the naive majority-class baseline of 63.9\%, and the leading models (Random Forest, Gradient Boosting, and SVM) were statistically indistinguishable on balanced accuracy. Accuracy-leading models (Gradient Boosting and KNN) ranked low on class-balanced metrics, demonstrating the paper's evaluative message: headline accuracy can mislead in imbalanced HR survey analytics, and rankings must be read with their uncertainty.
+
+The paper's central substantive finding is a measurement one. Permutation importance and a well-being ablation show that a single affective item, and the well-being block more broadly, carry a large share of the recoverable signal, while workplace-structure variables contribute little. Because predictors and outcome are self-reported on the same instrument, this is consistent with construct overlap and possible common-method variance rather than independent prediction, suggesting that self-reported remote-work productivity in this survey is closely tied to affective perceptions; formal common-method diagnostics are identified as a confirmatory next step. Methodologically, the paper contributes a reproducible open-data workflow, a class-balanced reporting standard (confusion matrices, balanced accuracy, macro F1, uncertainty intervals, and ablation, not accuracy alone), and a worked illustration of how to probe for affect overlap in employee-perception classifiers. Rather than offering a deployable classifier, it shows how organizations and researchers can audit such data before treating predictive analytics as decision-ready, and it establishes a baseline that future work can extend with ordinal modeling, resampling that equalizes class balancing across estimators, formal common-method diagnostics, linked objective performance measures, and external validation.
+
+The findings should not be used for individual employee evaluation, automated classification, return-to-office enforcement, or punitive HR monitoring or personnel decision-making \citep{bujold2023,ajunwa2021,capasso2024}. Their value lies instead in demonstrating how transparent, reproducible, and class-balanced evaluation, attentive to the affective nature of self-reported outcomes, can improve the interpretation of employee-perception analytics. That evaluative standard, rather than deployable prediction, is the paper's main contribution to applied HR analytics practice.
+
+\appendix
+\section{Industry and Occupation Recoding}
+\label{app:recoding}
+
+Tables~\ref{tab:app_industry} and \ref{tab:app_occupation} list the complete mapping from raw survey labels to recoded values in the analytic sample ($N = 1{,}512$), following the keyword-based procedure described in Section~3.3.
+
+\begin{table}[H]
+\centering
+\caption{Complete industry recoding (2021 analytic sample)}
+\label{tab:app_industry}
+\small
+\begin{tabular}{p{0.62\textwidth}c}
+\toprule
+Raw industry label (survey) & Code \\
+\midrule
+Construction & 0 \\
+Manufacturing & 0 \\
+Retail Trade & 0 \\
+Accommodation and Food & 1 \\
+Administrative and Support & 1 \\
+Agriculture, Forestry and Fishing & 1 \\
+Arts and Recreation & 1 \\
+Education and Training & 1 \\
+Electricity, Gas, Water and Waste & 1 \\
+Financial and Insurance & 1 \\
+Health Care and Social Assistance & 1 \\
+Information Media and Telecommunications & 1 \\
+Mining & 1 \\
+Other Services & 1 \\
+Professional, Scientific and Technical & 1 \\
+Public Administration and Safety & 1 \\
+Rental, Hiring and Real Estate & 1 \\
+Transport, Postal and Warehousing & 1 \\
+Wholesale Trade & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Complete occupation recoding (2021 analytic sample)}
+\label{tab:app_occupation}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.78\textwidth}c}
+\toprule
+Raw occupation label (survey) & Code \\
+\midrule
+Community and personal service workers -- Hospitality Workers & 0 \\
+Labourers -- Construction and Mining Labourers & 0 \\
+Managers -- Hospitality, Retail and Service Managers & 0 \\
+Technicians and trades workers -- Construction Trades Workers & 0 \\
+Professionals -- Design, Engineering, Science and Transport Professionals & 2 \\
+Technicians and trades workers -- Automotive and Engineering Trades Workers & 2 \\
+Technicians and trades workers -- Electrotechnology and Telecommunications Trades Workers & 2 \\
+Technicians and trades workers -- Engineering, ICT and Science Technicians & 2 \\
+Clerical and administrative workers -- Clerical and Office Support Workers & 1 \\
+Clerical and administrative workers -- General Clerical Workers & 1 \\
+Clerical and administrative workers -- Inquiry Clerks and Receptionists & 1 \\
+Clerical and administrative workers -- Numerical Clerks & 1 \\
+Clerical and administrative workers -- Office Managers and Program Administrators & 1 \\
+Clerical and administrative workers -- Other Clerical and Administrative Workers & 1 \\
+Clerical and administrative workers -- Personal Assistants and Secretaries & 1 \\
+Community and personal service workers -- Carers and Aides & 1 \\
+Community and personal service workers -- Health and Welfare Support Workers & 1 \\
+Community and personal service workers -- Protective Service Workers & 1 \\
+Labourers -- Cleaners and Laundry Workers & 1 \\
+Labourers -- Factory Process Workers & 1 \\
+Labourers -- Farm, Forestry and Garden Workers & 1 \\
+Labourers -- Food Preparation Assistants & 1 \\
+Labourers -- Other Labourers & 1 \\
+Machinery operators and drivers -- Machine and Stationary Plant Operators & 1 \\
+Machinery operators and drivers -- Mobile Plant Operators & 1 \\
+Machinery operators and drivers -- Road and Rail Drivers & 1 \\
+Machinery operators and drivers -- Storepersons & 1 \\
+Managers -- Chief Executives, General Managers and Legislators & 1 \\
+Managers -- Farmers and Farm Managers & 1 \\
+Managers -- Specialist Managers & 1 \\
+Professionals -- Arts and Media Professionals & 1 \\
+Professionals -- Business, Human Resource and Marketing Professionals & 1 \\
+Professionals -- Education Professionals & 1 \\
+Professionals -- Health Professionals & 1 \\
+Professionals -- ICT Professionals & 1 \\
+Professionals -- Legal, Social and Welfare Professionals & 1 \\
+Sales workers -- Sales Assistants and Salespersons & 1 \\
+Sales workers -- Sales Representatives and Agents & 1 \\
+Sales workers -- Sales Support Workers & 1 \\
+Technicians and trades workers -- Food Trades Workers & 1 \\
+Technicians and trades workers -- Other Technicians and Trades Workers & 1 \\
+Technicians and trades workers -- Skilled Animal and Horticultural Workers & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Auxiliary MAE/MSE Comparison (Non-Primary Metrics)}
+
+For comparability with prior ML productivity studies that report regression-style error metrics \cite{razali2023}, Table~\ref{tab:mae_mse} reports hold-out MAE and MSE for all five classifiers after treating ordinal class labels as numeric scores. These auxiliary values should not guide model selection here because the three class labels do not represent equal-interval numeric scores.
+
+\begin{table}[H]
+\centering
+\caption{MAE/MSE treating class labels as numeric (auxiliary only; not for model selection)}
+\label{tab:mae_mse}
+\begin{tabular}{lrr}
+\toprule
+Model & MAE & MSE \\
+\midrule
+KNN & 0.577 & 1.018 \\
+Random Forest & 0.588 & 1.024 \\
+Gradient Boosting & 0.650 & 1.099 \\
+MLP & 0.661 & 1.145 \\
+SVM (RBF) & 0.703 & 1.214 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Data Availability}
+
+\ifblindreview
+Replication code, preprocessing scripts, and exported result tables are available in a \href{\AnonRepoURL}{blind-review replication repository}. Reviewers can reproduce all manuscript metrics by downloading the 2021 NSW Remote Working Survey from Data.NSW \cite{datansw2021}, saving it as \texttt{data/raw/2021\_rws.csv}, and running \texttt{scripts/reproduce\_paper\_C.sh}; a persistent public archive will be released upon acceptance.
+\else
+Replication code, preprocessing scripts, and exported result tables are available at \href{\AnonRepoURL}{\AnonRepoURL}. Reviewers can reproduce all manuscript metrics by downloading the 2021 NSW Remote Working Survey from Data.NSW \cite{datansw2021}, saving it as \texttt{data/raw/2021\_rws.csv}, and running \texttt{scripts/reproduce\_paper\_C.sh}; a persistent public archive with author attribution will be released upon acceptance.
+\fi
+Survey microdata remain openly available from the New South Wales open data portal \cite{datansw2021}.
+
+\bibliographystyle{plainnat}
+\bibliography{paper_C_level_refs}
+
+\end{document}

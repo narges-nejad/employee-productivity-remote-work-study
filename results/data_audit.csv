@@ -1,0 +1,17 @@
+variable,feature_key,n_nonmissing,n_missing,pct_missing,dtype,min,max,median,mean
+Remote_Pct_Last_Year,remote_pct_last_year,1415,97,6.42,float64,10.0,100.0,50.0,58.7845
+Remote_Pct_This_Year,remote_pct_this_year,1365,147,9.72,float64,10.0,100.0,50.0,55.0403
+Preferred_Remote_Pct_Last_Year,preferred_remote_pct_last_year,1421,91,6.02,float64,10.0,100.0,60.0,61.6397
+Hours_Working_Remote,hours_working_remote,1509,3,0.2,float64,0.0,24.0,8.0,8.1105
+Hours_Working_Onsite,hours_working_onsite,1509,3,0.2,float64,0.0,20.0,8.0,7.8319
+Industry_3cat,industry_3cat,1512,0,0.0,int64,0.0,1.0,1.0,0.8519
+Occupation_3cat,occupation_3cat,1512,0,0.0,int64,0.0,2.0,1.0,1.0278
+Policy_Fit_5pt,policy_fit_5pt,1512,0,0.0,int64,1.0,5.0,4.0,3.8426
+Autonomy_Amount_Remote_5pt,autonomy_amount_remote_5pt,1512,0,0.0,int64,1.0,5.0,4.0,3.4253
+Autonomy_Days_Remote_5pt,autonomy_days_remote_5pt,1512,0,0.0,int64,1.0,5.0,4.0,3.6237
+Collaboration_Remote_5pt,collaboration_remote_5pt,1512,0,0.0,int64,1.0,5.0,4.0,3.8287
+Org_Preparedness_5pt,org_preparedness_5pt,1512,0,0.0,int64,1.0,5.0,4.0,3.8062
+Org_Encouraged_Remote_5pt,org_encouraged_remote_5pt,1512,0,0.0,int64,1.0,5.0,4.0,3.7077
+Breaks_Remote_5pt,breaks_remote_5pt,1512,0,0.0,int64,1.0,5.0,4.0,3.3545
+Feel_Better_Remote_5pt,feel_better_remote_5pt,1512,0,0.0,int64,1.0,5.0,4.0,3.7216
+Feel_Better_InPerson_5pt,feel_better_inperson_5pt,1512,0,0.0,int64,1.0,5.0,4.0,3.5198

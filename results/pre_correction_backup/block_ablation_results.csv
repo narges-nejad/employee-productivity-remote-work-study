@@ -1,0 +1,8 @@
+block,n_features,macro_f1,balanced_accuracy
+work_structure,5,0.391,0.4042
+job_context,2,0.2325,0.3463
+org_support,3,0.33,0.3552
+autonomy_collaboration,3,0.3625,0.3874
+wellbeing,3,0.4886,0.5151
+all_except_wellbeing,13,0.4405,0.4468
+full_16,16,0.5237,0.5287
