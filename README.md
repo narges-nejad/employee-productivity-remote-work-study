@@ -1,79 +1,142 @@
-<div style="font-size:2.5em; font-weight:bold; text-align:center; margin-top:20px;">Nima Employees Productivity Prediction</div>
+<div style="font-size:2.5em; font-weight:bold; text-align:center; margin-top:20px;">Responsible People Analytics for Remote-Work Decisions</div>
 
-# 1. Project Overview
+<p align="center">
+  <em>Replication code and results for a responsible people-analytics classification benchmark on the NSW Remote Working Survey (2021)</em>
+</p>
 
-Two-paper research program on **self-reported employee productivity** in remote and hybrid work using the public **NSW Remote Working Survey** (2020 and 2021 waves).
+<p align="center">
+  <strong>Important:</strong> This repository supports a research evaluation standard for survey-based people analytics. It is <strong>not</strong> a deployable productivity classifier.
+</p>
 
-| Paper | Folder | Status |
-|---|---|---|
-| **C-level** — Responsible people-analytics benchmark (2021) | `paper_C_level/` | `paper_revised.tex` + revision pipeline |
-| **A-level** — Hybrid work-system design framework (2020+2021 + O*NET) | `paper_A_level/` | Theory + draft PDF; baseline analysis started |
+![Graphical abstract: Responsible People Analytics for Remote-Work Decisions](Graphical_Abstract.png)
 
-# 2. Repository Structure
+# 1. Overview
 
-| Path | Purpose |
+This repository accompanies a study that asks whether **self-reported perceived productivity** in remote work can be predicted responsibly from employee-survey features—and what that implies for people analytics practice.
+
+Using the public **NSW Remote Working Survey 2021** (*N* = 1,512), we benchmark seven classifiers on a three-class outcome (less productive / same productivity / more productive) under severe class imbalance. The pipeline emphasizes **class-balanced metrics**, **common-method diagnostics**, and **explicit responsible-use guidance** rather than leaderboard optimization.
+
+### Key findings
+
+| Topic | Result |
 |---|---|
-| `paper_C_level/replication/` | C-level replication guide and anonymized-repo instructions |
-| `data/raw/` | Public survey CSV placement (`README.md` + download instructions) |
-| `paper_A_level/` | A-level theory, plans, manuscript drafts, coding tasks |
-| `code/shared/` | Shared NSW parsing and feature utilities |
-| `code/paper_C/` | Reproducible C-level analysis (`run_analysis.py`) |
-| `code/paper_A/` | A-level harmonization and baseline models |
-| `data_processed/` | Cleaned analytic datasets |
-| `tables/` | Exported metrics and result tables |
-| `crosswalks/` | NSW occupation → O*NET crosswalk |
-| `docs/` | Journal targeting, reviewer memos, checklists |
-| `scripts/reproduce_paper_C.sh` | Original C-level replication |
-| `scripts/reproduce_paper_C_revision.sh` | Full revision pipeline (benchmark, CMV, fairness) |
-| `scripts/build_latex.sh` | Build both PDFs |
+| Class-balanced performance | Modest separability; leading cluster (Random Forest, CatBoost, LightGBM) macro F1 ≈ **0.51–0.52** |
+| Evaluation standard | Accuracy alone is misleading; macro F1, balanced accuracy, per-class recall, and calibration matter |
+| Feature signal | Well-being / affect carries disproportionate signal (block-level macro F1 ≈ **0.418**) |
+| Construct caution | Results are consistent with construct overlap and possible common-method variance |
 
-# 3. Source Data
+### Appropriate vs. prohibited uses
 
-| File | Description |
+| Appropriate uses | Prohibited uses |
 |---|---|
-| `Dataset - Ruth Menjivar/2020_rws.csv` | NSW Remote Working Survey 2020 (~1,507 rows) |
-| `Dataset - Ruth Menjivar/2021_rws.csv` | NSW Remote Working Survey 2021 (~1,512 rows) |
-| `06-08 Employees Produtivity Prediction.docx` | Original C-level practicum manuscript |
+| Aggregate survey auditing | Individual employee evaluation |
+| Measurement evaluation | Return-to-office enforcement |
+| Dashboard quality checks | Surveillance |
+| Policy discussion support | Punitive HR monitoring |
+
+# 2. Graphical Abstract
+
+The figure above summarizes the full workflow: survey data → feature blocks → people-analytics classification benchmark → class-balanced evaluation → modest separability results → responsible-use guidance.
+
+# 3. Repository Structure
+
+| Path | Description |
+|---|---|
+| [`code/paper_C/`](code/paper_C/) | Main analysis pipeline (`run_analysis.py`) and full revision scripts |
+| [`code/paper_C/revision/`](code/paper_C/revision/) | Expanded benchmark: 5×5 CV, CMV diagnostics, fairness audit, figures |
+| [`code/shared/`](code/shared/) | Shared NSW survey parsing and feature utilities |
+| [`code/paper_A/`](code/paper_A/) | Supplementary A-level scripts (2020+2021 harmonization and baselines) |
+| [`scripts/`](scripts/) | Shell wrappers for one-command reproduction |
+| [`results/`](results/) | Audit logs, CV metrics, CMV diagnostics, manuscript-safe summaries |
+| [`tables/`](tables/) | Exported metrics and LaTeX table fragments |
+| [`crosswalks/`](crosswalks/) | NSW occupation → O*NET crosswalk (A-level extension) |
 | `Predictive Modeling of Employees Productivity.ipynb` | Original Colab analysis notebook |
+| `06-08 Employees Produtivity Prediction.docx` | Original practicum manuscript |
+
+> **Note:** Raw survey CSVs, processed datasets, and manuscript LaTeX are kept locally and are not included in this public repository. See [Data](#5-data) below.
 
 # 4. Quick Start
 
+### Requirements
+
+- Python 3.10+
+- Dependencies in [`requirements.txt`](requirements.txt)
+
 ```bash
 pip install -r requirements.txt
-
-# C-level: reproduce metrics and export tables
-bash scripts/reproduce_paper_C.sh
-
-# A-level: harmonize waves + baseline models
-python3 code/paper_A/03_harmonize_waves.py
-python3 code/paper_A/09_descriptives.py
-python3 code/paper_A/10_multinomial_logit.py
-python3 code/paper_A/11_train_ml_models.py
-
-# Build PDFs
-./scripts/build_latex.sh
 ```
 
-# 5. Key Outputs
+### Reproduce the C-level benchmark
 
-| Output | Path |
+Place the 2021 survey CSV at `data/raw/2021_rws.csv` (see [Data](#5-data)), then run:
+
+```bash
+# Original five-model hold-out replication
+bash scripts/reproduce_paper_C.sh
+
+# Full revision pipeline (5×5 CV, CMV, fairness, figures)
+bash scripts/reproduce_paper_C_revision.sh
+```
+
+### Key outputs
+
+| Output | Location |
 |---|---|
-| C-level PDF | `paper_C_level/manuscript/paper_C_level.pdf` |
-| A-level PDF | `paper_A_level/manuscript/paper_A_level.pdf` |
-| C-level metrics | `tables/paper_C/metrics_summary.json` |
-| A-level descriptives | `tables/paper_A/table2_descriptives_by_wave.csv` |
-| Journal targeting | `docs/journal_targeting_strategy.md` |
-| Cover letters | `paper_C_level/submission/`, `paper_A_level/submission/` |
+| Clean analytic dataset | `data_processed/paper_C/nsw_2021_clean.csv` |
+| Main metrics summary | `tables/paper_C/metrics_summary.json` |
+| CV results with CIs | `results/model_results_ci.csv` |
+| Manuscript-safe claims | `results/final_empirical_summary_for_manuscript.md` |
+| Publication figures | `figures/paper_C/revised/` (generated by pipeline) |
 
-# 6. Authors
+# 5. Data
 
-- **C-level:** Ruth Menjivar, Nima Molavi, Narges Nejad
-- **A-level:** Narges Nejad, Nima Molavi, Ruth Menjivar
+The study uses the publicly available **NSW Remote Working Survey 2021** from the NSW Government open data portal.
 
-# 7. Remaining Work
+| File | Rows | Use |
+|---|---|---|
+| `2021_rws.csv` | ~1,512 | Primary C-level analysis |
+| `2020_rws.csv` | ~1,507 | Supplementary A-level harmonization |
 
-**C-level:** Journal-specific formatting; optional sync of markdown manuscript with final LaTeX metrics.
+Download the CSV and place it at:
 
-**A-level:** O*NET download/merge, complete occupation crosswalk, SHAP, latent profile analysis, populate remaining Results sections.
+```
+data/raw/2021_rws.csv
+```
 
-See `paper_A_level/CODING_TASKS.md` for the full task list.
+The analysis scripts also accept a legacy local path if present. Survey data are **not** redistributed in this repository.
+
+# 6. Methodology Summary
+
+| Component | Detail |
+|---|---|
+| Outcome | Self-reported perceived productivity (3 classes) |
+| Predictors | Work structure, job context, organizational support, autonomy & collaboration, well-being / affect |
+| Models | Random Forest, CatBoost, LightGBM, XGBoost, Logistic regression, KNN, majority baseline |
+| Validation | 5×5 repeated stratified cross-validation |
+| Primary metrics | Macro F1, balanced accuracy, per-class recall, confusion matrix, calibration diagnostics |
+
+For interpretation guardrails and supported claims, see [`results/final_empirical_summary_for_manuscript.md`](results/final_empirical_summary_for_manuscript.md).
+
+# 7. Authors
+
+- Ruth Menjivar
+- Nima Molavi
+- Narges (Nina) Nejad
+
+# 8. License
+
+This project is released under the [MIT License](LICENSE).
+
+# 9. Citation
+
+If you use this code or benchmark framework, please cite the associated manuscript (Management Decision submission). Citation details will be updated upon publication.
+
+# 10. Related Documentation
+
+| Document | Purpose |
+|---|---|
+| [`code/README.md`](code/README.md) | Analysis code overview |
+| [`code/paper_C/README.md`](code/paper_C/README.md) | C-level pipeline details |
+| [`code/paper_C/revision/README.md`](code/paper_C/revision/README.md) | Revision script index (01–10) |
+| [`results/README.md`](results/README.md) | Results file index |
+| [`crosswalks/README.md`](crosswalks/README.md) | O*NET crosswalk notes |
